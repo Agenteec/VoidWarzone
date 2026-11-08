@@ -386,7 +386,7 @@ void App::drawGroupBar() {
             std::snprintf(label, sizeof(label), "%d##g%d", i, i);
         else
             std::snprintf(label, sizeof(label), "%d:%d##g%d", i, static_cast<int>(group.size()), i);
-        ImGui::PushStyleColor(ImGuiCol_Button, group.empty() ? ImVec4{0.12f, 0.13f, 0.16f, 0.7f} : ImVec4{0.16f, 0.32f, 0.45f, 0.9f});
+        ImGui::PushStyleColor(ImGuiCol_Button, group.empty() ? ImVec4{0.12f, 0.13f, 0.16f, 0.7f} : toVec(kSelectedDim));
         const bool clicked = ImGui::Button(label, size);
         ImGui::PopStyleColor();
         if (std::any_of(group.begin(), group.end(), [&](std::uint32_t id) { return unseen_.contains(id); }))

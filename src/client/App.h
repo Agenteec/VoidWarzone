@@ -43,6 +43,7 @@ struct LaunchOptions {
     bool stayInLobby = false;
     bool designer = false;
     std::string open;
+    int theme = -1; // dev: colour scheme for this run (not saved)
     int campaign = 0;
     std::string lang;
     std::optional<std::string> editor;
@@ -151,7 +152,9 @@ private:
     static void redDot(ImDrawList* dl, ImVec2 at, float radius);
 
     void loadContent();
+    void drawLoading(float progress, const char* step);
     void applyLanguage();
+    void applyTheme();
     std::string language_;
     void setScreen(Screen screen);
     void startHost(bool multiplayer);
@@ -503,6 +506,7 @@ private:
     float bannerTime_ = 0.0f;
 
     Screen screen_ = Screen::Menu;
+    double screenSince_ = 0.0;
     std::string status_;
     std::array<char, 64> addressBuf_{};
     std::array<char, 24> codeBuf_{};
@@ -562,6 +566,9 @@ private:
     bool vsync_ = true;
     int msaa_ = 4;
     float uiScaleUser_ = 1.0f;
+    int theme_ = 0;
+    int panelOpacity_ = 92;
+    bool haptics_ = true;
     int renderScale_ = 45;
     int layout_ = 0;
     int preferredColor_ = -1;

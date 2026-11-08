@@ -73,6 +73,15 @@ std::string takeJoinLink() {
     return code;
 }
 
+void hapticTap() {
+    Activity a;
+    if (jmethodID m = a.method("hapticTap", "()V")) {
+        a.env->CallVoidMethod(a.self, m);
+        if (a.env->ExceptionCheck())
+            a.env->ExceptionClear();
+    }
+}
+
 #else
 
 bool systemShare() { return false; }
@@ -80,6 +89,8 @@ bool systemShare() { return false; }
 void shareText(const std::string&, const std::string& text) { SDL_SetClipboardText(text.c_str()); }
 
 std::string takeJoinLink() { return {}; }
+
+void hapticTap() {}
 
 #endif
 

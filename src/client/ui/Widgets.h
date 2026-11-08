@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm>
+#include <cmath>
 #include <cstdio>
 #include <cstring>
 #include <string>
@@ -12,17 +13,10 @@
 #include <icons_font_awesome.h>
 
 #include "core/GameData.h"
+#include "ui/Theme.h"
 
 namespace vw::client::ui {
 
-inline constexpr ImU32 kAccent = IM_COL32(61, 184, 255, 255);
-inline constexpr ImU32 kVoid = IM_COL32(255, 64, 140, 255);
-inline constexpr ImU32 kEnergy = IM_COL32(255, 210, 80, 255);
-inline constexpr ImU32 kShard = IM_COL32(190, 130, 255, 255);
-inline constexpr ImU32 kGood = IM_COL32(90, 230, 120, 255);
-inline constexpr ImU32 kBad = IM_COL32(255, 80, 80, 255);
-inline constexpr ImU32 kDim = IM_COL32(125, 135, 158, 255);
-inline constexpr ImU32 kText = IM_COL32(220, 228, 240, 255);
 inline constexpr ImGuiWindowFlags kHudFlags = ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings |
                                               ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoNav | ImGuiWindowFlags_AlwaysAutoResize;
 inline constexpr const char* kRankNames[] = {"Recruit", "Veteran", "Elite", "Hero"};
@@ -135,7 +129,7 @@ inline void fitText(ImDrawList* dl, std::string_view text, ImVec2 a, ImVec2 b, I
 
 inline bool toggleButton(const char* label, bool active, ImVec2 size) {
     if (active)
-        ImGui::PushStyleColor(ImGuiCol_Button, toVec(IM_COL32(40, 110, 160, 255)));
+        ImGui::PushStyleColor(ImGuiCol_Button, toVec(kSelected));
     const bool pressed = ImGui::Button(label, size);
     if (active)
         ImGui::PopStyleColor();
@@ -143,19 +137,48 @@ inline bool toggleButton(const char* label, bool active, ImVec2 size) {
 }
 
 inline bool menuButton(const char* label, bool active, float width, float height) {
-    ImGui::PushStyleColor(ImGuiCol_Button, active ? toVec(IM_COL32(30, 70, 105, 200)) : ImVec4{0, 0, 0, 0});
-    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, toVec(IM_COL32(30, 70, 105, 140)));
-    ImGui::PushStyleColor(ImGuiCol_ButtonActive, toVec(IM_COL32(40, 110, 160, 255)));
+    ImGui::PushStyleColor(ImGuiCol_Button, active ? toVec(kSelectedDim) : ImVec4{0, 0, 0, 0});
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, toVec((kSelectedDim & ~IM_COL32_A_MASK) | IM_COL32(0, 0, 0, 140)));
+    ImGui::PushStyleColor(ImGuiCol_ButtonActive, toVec(kSelected));
     ImGui::PushStyleVar(ImGuiStyleVar_ButtonTextAlign, {0.0f, 0.5f});
     const bool pressed = ImGui::Button(label, {width, height});
     ImGui::PopStyleVar();
     ImGui::PopStyleColor(3);
-    if (active) {
+    if (active || ImGui::IsItemHovered()) {
         const ImVec2 a = ImGui::GetItemRectMin();
         const ImVec2 b = ImGui::GetItemRectMax();
-        ImGui::GetWindowDrawList()->AddRectFilled(a, {a.x + 3.0f, b.y}, kAccent);
+        ImGui::GetWindowDrawList()->AddRectFilled(a, {a.x + 3.0f, b.y}, active ? kAccent : scaleColor(kAccent, 1.0f, 0.5f));
     }
     return pressed;
+}
+
+// Game emblem: a hexagonal frame torn by the Void rift (the same shapes as the Android launcher icon). `alpha` fades the whole emblem.
+inline void drawEmblem(ImDrawList* dl, ImVec2 c, float r, float time, float alpha = 1.0f) {
+    auto fade = [&](ImU32 col, float k) { return (col & ~IM_COL32_A_MASK) | (static_cast<ImU32>(std::clamp(k * alpha, 0.0f, 1.0f) * 255.0f) << IM_COL32_A_SHIFT); };
+    ImVec2 hex[6];
+    for (int i = 0; i < 6; ++i) {
+        const float a = 3.14159265f / 3.0f * static_cast<float>(i) + 3.14159265f / 6.0f;
+        hex[i] = {c.x + std::cos(a) * r, c.y + std::sin(a) * r};
+    }
+    dl->AddConvexPolyFilled(hex, 6, fade(ImGui::ColorConvertFloat4ToU32(theme().window), 0.9f));
+    const float pulse = 0.5f + 0.5f * std::sin(time * 2.2f);
+    for (int g = 3; g >= 1; --g)
+        dl->AddPolyline(hex, 6, fade(kAccent, 0.08f + 0.04f * pulse), ImDrawFlags_Closed, r * (0.06f + 0.07f * static_cast<float>(g)));
+    dl->AddPolyline(hex, 6, fade(kAccent, 1.0f), ImDrawFlags_Closed, r * 0.07f);
+    // rift: a jagged vertical tear, drawn as two convex halves with a glow
+    const ImVec2 left[] = {{c.x, c.y - r * 0.72f}, {c.x - r * 0.12f, c.y - r * 0.22f}, {c.x - r * 0.26f, c.y + r * 0.05f}, {c.x, c.y + r * 0.72f}};
+    const ImVec2 right[] = {{c.x, c.y - r * 0.72f}, {c.x, c.y + r * 0.72f}, {c.x + r * 0.2f, c.y + r * 0.1f}, {c.x + r * 0.1f, c.y - r * 0.3f}};
+    for (int g = 3; g >= 1; --g) {
+        const float k = 1.0f + 0.22f * static_cast<float>(g);
+        ImVec2 glow[8];
+        const ImVec2 outline[] = {left[0], left[1], left[2], left[3], right[2], right[3]};
+        for (int i = 0; i < 6; ++i)
+            glow[i] = {c.x + (outline[i].x - c.x) * k * 1.4f, c.y + (outline[i].y - c.y) * k};
+        dl->AddConvexPolyFilled(glow, 6, fade(kVoid, 0.05f + 0.05f * pulse));
+    }
+    dl->AddConvexPolyFilled(left, 4, fade(kVoid, 1.0f));
+    dl->AddConvexPolyFilled(right, 4, fade(mix(kVoid, kShard, 0.5f), 1.0f));
+    dl->AddLine({c.x, c.y - r * 0.6f}, {c.x, c.y + r * 0.6f}, fade(IM_COL32(255, 230, 245, 255), 0.85f), r * 0.03f);
 }
 
 inline void centeredText(const char* text, ImU32 color) {

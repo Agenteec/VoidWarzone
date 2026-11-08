@@ -891,6 +891,20 @@
   "air only": "nur Luft",
   "ground": "Boden",
   ", splash": ", Flächenschaden",
-  "Moderate": "Mittel"
+  "Moderate": "Mittel",
+  "Theme": "Design",
+  "Colour scheme of menus, panels and the game HUD": "Farbschema für Menüs, Panels und das Spiel-HUD",
+  "Panel opacity": "Deckkraft der Panels",
+  "Lower values let the map show through the HUD panels": "Niedrigere Werte lassen die Karte durch die HUD-Panels scheinen",
+  "Vibrate on button taps": "Vibration beim Tippen auf Schaltflächen",
+  "Reading game data...": "Spieldaten werden gelesen...",
+  "Loading models and textures...": "Modelle und Texturen werden geladen...",
+  "Loading maps and campaign...": "Karten und Kampagne werden geladen...",
+  "Loading sounds...": "Sounds werden geladen...",
+  "Ready": "Fertig",
+  "Void": "Leere",
+  "Amber": "Bernstein",
+  "Frost": "Frost",
+  "High contrast": "Hoher Kontrast"
  }
 }

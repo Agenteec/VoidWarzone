@@ -1,6 +1,7 @@
 package com.voidwarzone.game
 
 import android.content.Intent
+import android.view.HapticFeedbackConstants
 import org.libsdl.app.SDLActivity
 import java.util.concurrent.atomic.AtomicReference
 
@@ -26,6 +27,12 @@ class VoidWarzoneActivity : SDLActivity() {
 
     // Called from native code (src/client/Platform.cpp) by name and signature
     fun takePendingJoin(): String? = pendingJoin.getAndSet(null)
+
+    fun hapticTap() {
+        runOnUiThread {
+            window.decorView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+        }
+    }
 
     fun shareText(title: String, text: String) {
         runOnUiThread {

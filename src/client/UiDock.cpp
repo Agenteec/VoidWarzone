@@ -18,7 +18,7 @@ bool cardButton(const char* id, const char* label, const char* sub, const char* 
     ImGui::PushID(id);
     ImGui::BeginDisabled(!enabled);
     if (active)
-        ImGui::PushStyleColor(ImGuiCol_Button, toVec(IM_COL32(40, 110, 160, 255)));
+        ImGui::PushStyleColor(ImGuiCol_Button, toVec(kSelected));
     const bool pressed = ImGui::Button("##card", size);
     if (active)
         ImGui::PopStyleColor();
@@ -487,7 +487,7 @@ void App::drawDock() {
         modulesDot_ = false;
     bool dot = false;
     auto tabButton = [&](const char* icon, const char* tip, bool active) {
-        ImGui::PushStyleColor(ImGuiCol_Button, active ? toVec(IM_COL32(40, 110, 160, 255)) : ImVec4{0.14f, 0.16f, 0.2f, 0.9f});
+        ImGui::PushStyleColor(ImGuiCol_Button, active ? toVec(kSelected) : ImGui::GetStyleColorVec4(ImGuiCol_Button));
         const bool pressed = ImGui::Button(icon, tab);
         ImGui::PopStyleColor();
         if (dot && !active)

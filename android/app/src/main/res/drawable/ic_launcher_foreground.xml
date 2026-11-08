@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Void Warzone emblem: hexagonal frame torn by the Void rift (same shapes as ui::drawEmblem) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#141A26" android:pathData="M79.98,69.00 L54.00,84.00 L28.02,69.00 L28.02,39.00 L54.00,24.00 L79.98,39.00 Z" />
+    <path android:strokeColor="#3DB8FF" android:strokeWidth="4.2" android:strokeLineJoin="round" android:pathData="M79.98,69.00 L54.00,84.00 L28.02,69.00 L28.02,39.00 L54.00,24.00 L79.98,39.00 Z" />
+    <path android:fillColor="#40FF408C" android:pathData="M54.00,27.00 L46.44,45.75 L37.62,55.88 L54.00,81.00 L66.60,57.75 L60.30,42.75 Z" />
+    <path android:fillColor="#FF408C" android:pathData="M54.00,32.40 L50.40,47.40 L46.20,55.50 L54.00,75.60 Z" />
+    <path android:fillColor="#DE61C6" android:pathData="M54.00,32.40 L54.00,75.60 L60.00,57.00 L57.00,45.00 Z" />
+    <path android:strokeColor="#D9FFE6F5" android:strokeWidth="1" android:pathData="M54.00,36.00 L54.00,72.00" />
+</vector>

@@ -19,6 +19,8 @@
 
 #include "core/Version.h"
 #include "core/World.h"
+#include "ui/Theme.h"
+#include "ui/Widgets.h"
 
 namespace vw::client {
 
@@ -156,6 +158,9 @@ void App::loadSettings() {
             shadowQuality_ = std::clamp(j.value("shadows", shadowQuality_), 0, 3);
             lightPreset_ = std::clamp(j.value("light", lightPreset_), 0, 2);
             showStats_ = j.value("stats", showStats_);
+            theme_ = std::clamp(j.value("theme", theme_), 0, ui::kThemeCount - 1);
+            panelOpacity_ = std::clamp(j.value("panelOpacity", panelOpacity_), 50, 100);
+            haptics_ = j.value("haptics", haptics_);
             if (options_.name == LaunchOptions{}.name)
                 options_.name = j.value("name", options_.name);
             if (options_.master == LaunchOptions{}.master)
@@ -204,6 +209,9 @@ void App::saveSettings() const {
     const std::string text = nlohmann::json{{"shadows", shadowQuality_},
                                             {"light", lightPreset_},
                                             {"stats", showStats_},
+                                            {"theme", theme_},
+                                            {"panelOpacity", panelOpacity_},
+                                            {"haptics", haptics_},
                                             {"name", options_.name},
                                             {"master", options_.master},
                                             {"difficulty", static_cast<int>(options_.difficulty)},
@@ -324,6 +332,9 @@ bool App::init(SDL_Window* window, LaunchOptions options) {
     const double start = now_;
     touchUi_ = options_.touch;
     loadSettings();
+    if (options_.theme >= 0)
+        theme_ = std::clamp(options_.theme, 0, ui::kThemeCount - 1);
+    ui::setTheme(theme_, static_cast<float>(panelOpacity_) / 100.0f);
     float scale = options_.uiScale;
 #if defined(SDL_PLATFORM_ANDROID)
     touchUi_ = true;
@@ -340,6 +351,7 @@ bool App::init(SDL_Window* window, LaunchOptions options) {
     if (!ui_.init(window_, loadText))
         return false;
 
+    applyLanguage();
     try {
         loadContent();
     } catch (const std::exception& e) {
@@ -407,12 +419,44 @@ double App::frameBudget() const {
     return limit > 0 ? 1.0 / static_cast<double>(limit) : 0.0;
 }
 
+void App::drawLoading(float progress, const char* step) {
+    camera_.update(renderer_.width(), renderer_.height(), renderer_.homogeneousDepth());
+    renderer_.begin(camera_);
+    ui_.beginFrame(1.0f / 60.0f, renderer_.width(), renderer_.height(), uiScale());
+    const float s = uiScale();
+    const ImVec2 d = ImGui::GetIO().DisplaySize;
+    const auto t = static_cast<float>(nowSeconds());
+    ImDrawList* dl = ImGui::GetBackgroundDrawList();
+    const ImU32* back = ui::theme().backdrop;
+    dl->AddRectFilledMultiColor({0.0f, 0.0f}, d, back[0], back[1], back[2], back[3]);
+    const float r = std::min(d.x, d.y) * 0.14f;
+    const ImVec2 c{d.x * 0.5f, d.y * 0.42f};
+    ui::drawEmblem(dl, c, r, t);
+    ImFont* bold = ui_.bold();
+    const float title = 34.0f * s;
+    const char* name = "VOID WARZONE";
+    const ImVec2 ts = bold->CalcTextSizeA(title, FLT_MAX, 0.0f, name);
+    dl->AddText(bold, title, {c.x - ts.x * 0.5f, c.y + r * 1.25f}, ui::kText, name);
+    const float w = std::min(d.x * 0.5f, 420.0f * s);
+    const ImVec2 a{c.x - w * 0.5f, c.y + r * 1.25f + title + 22.0f * s};
+    const ImVec2 b{a.x + w, a.y + 6.0f * s};
+    dl->AddRectFilled(a, b, IM_COL32(255, 255, 255, 25), 3.0f * s);
+    dl->AddRectFilled(a, {a.x + w * std::clamp(progress, 0.0f, 1.0f), b.y}, ui::kAccent, 3.0f * s);
+    const ImVec2 ss = ImGui::CalcTextSize(step);
+    dl->AddText({c.x - ss.x * 0.5f, b.y + 12.0f * s}, ui::kDim, step);
+    ui_.endFrame(kUiView);
+    renderer_.end();
+}
+
 void App::loadContent() {
+    drawLoading(0.05f, tr("Reading game data..."));
     const std::string unitsText = loadText("data/units.json");
     data_ = std::make_unique<GameData>(GameData::parse(unitsText, loadText("data/skills.json"), loadText("data/items.json"), loadText("data/research.json")));
 
+    drawLoading(0.2f, tr("Loading models and textures..."));
     models_ = std::make_unique<ModelLibrary>(renderer_, loadText);
     visuals_ = loadUnitVisuals(unitsText, *data_, *models_);
+    drawLoading(0.75f, tr("Loading maps and campaign..."));
     renderer_.setSpriteTexture(models_->texture("data/fx/sprites.png"));
     moduleLooks_.clear();
     for (const auto& m : data_->modules()) {
@@ -432,8 +476,15 @@ void App::loadContent() {
     }
     loadUserMaps();
     loadCampaign();
+    drawLoading(0.9f, tr("Loading sounds..."));
     loadSounds();
     applyLanguage();
+    drawLoading(1.0f, tr("Ready"));
+}
+
+void App::applyTheme() {
+    ui::setTheme(theme_, static_cast<float>(panelOpacity_) / 100.0f);
+    ui_.restyle();
 }
 
 void App::applyLanguage() {
@@ -477,6 +528,8 @@ void App::setScreen(Screen screen) {
         lobby_.browse(options_.master, now_);
         lobbyRefresh_ = now_;
     }
+    if (screen != screen_)
+        screenSince_ = now_;
     screen_ = screen;
 }
 
@@ -1509,9 +1562,15 @@ void App::render() {
     if (screen_ == Screen::Editor && editor_ && map_)
         renderEditorOverlay();
     ui_.beginFrame(frameDt_, renderer_.width(), renderer_.height(), uiScale());
+    // panels fade in for 0.25 s after a screen change
+    const float fade = std::clamp(static_cast<float>(now_ - screenSince_) / 0.25f, 0.0f, 1.0f);
+    ImGui::GetStyle().Alpha = 0.25f + 0.75f * fade * (2.0f - fade);
     drawUi();
-    if (ImGui::GetIO().MouseClicked[0] && ImGui::IsAnyItemHovered())
+    if (ImGui::GetIO().MouseClicked[0] && ImGui::IsAnyItemHovered()) {
         playUi("ui_click", 0.6f);
+        if (haptics_ && ImGui::GetIO().MouseSource == ImGuiMouseSource_TouchScreen)
+            hapticTap();
+    }
     ui_.endFrame(kUiView);
     updateAudio();
     renderer_.end();
