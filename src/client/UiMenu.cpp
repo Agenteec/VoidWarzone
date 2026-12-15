@@ -161,16 +161,18 @@ void App::drawMenu() {
     const float s = uiScale();
     const ImVec2 display = ImGui::GetIO().DisplaySize;
     ImDrawList* bg = ImGui::GetBackgroundDrawList();
-    bg->AddRectFilledMultiColor({0.0f, 0.0f}, display, IM_COL32(10, 14, 26, 255), IM_COL32(18, 10, 28, 255), IM_COL32(4, 4, 8, 255),
-                                IM_COL32(4, 6, 12, 255));
+    const ImU32* back = theme().backdrop;
+    bg->AddRectFilledMultiColor({0.0f, 0.0f}, display, back[0], back[1], back[2], back[3]);
     const float t = static_cast<float>(now_);
     for (int i = 0; i < 3; ++i) {
         const float a = t * 0.06f + static_cast<float>(i) * 2.1f;
         const ImVec2 c{display.x * (0.62f + 0.3f * std::cos(a)), display.y * (0.5f + 0.3f * std::sin(a * 1.3f))};
-        bg->AddCircleFilled(c, display.y * 0.45f, i == 1 ? IM_COL32(255, 40, 120, 9) : IM_COL32(40, 150, 255, 9), 64);
+        bg->AddCircleFilled(c, display.y * 0.45f, ((i == 1 ? kVoid : kAccent) & ~IM_COL32_A_MASK) | IM_COL32(0, 0, 0, 9), 64);
     }
 
     const float panelW = std::min(330.0f * s, display.x * 0.42f);
+    if (!settingsOpen_ && !loadOpen_ && !guideOpen_)
+        drawEmblem(bg, {panelW + (display.x - panelW) * 0.5f, display.y * 0.45f}, std::min(display.x - panelW, display.y) * 0.22f, t, 0.35f);
     ImGui::SetNextWindowPos({0.0f, 0.0f});
     ImGui::SetNextWindowSize({panelW, display.y});
     ImGui::SetNextWindowBgAlpha(0.88f);
@@ -530,6 +532,39 @@ void App::drawSettings() {
                 ImGui::EndCombo();
             }
         }
+        ImGui::SetNextItemWidth(labelW);
+        if (ImGui::BeginCombo(tr(ICON_FA_PAINT_BRUSH "  Theme"), tr(kThemes[theme_].name))) {
+            for (int i = 0; i < kThemeCount; ++i) {
+                ImGui::PushID(i);
+                const float h = ImGui::GetFrameHeight();
+                if (ImGui::Selectable("##theme", theme_ == i, 0, {0.0f, h})) {
+                    theme_ = i;
+                    applyTheme();
+                    saveSettings();
+                }
+                ImDrawList* dl = ImGui::GetWindowDrawList();
+                const ImVec2 p = ImGui::GetItemRectMin();
+                const Theme& t = kThemes[i];
+                const ImU32 swatches[] = {ImGui::ColorConvertFloat4ToU32(t.window), ImGui::ColorConvertFloat4ToU32(t.button), t.accent, t.energy, t.voidColor};
+                const float box = h * 0.62f;
+                float x = p.x + 4.0f * s;
+                for (const ImU32 c : swatches) {
+                    dl->AddRectFilled({x, p.y + (h - box) * 0.5f}, {x + box, p.y + (h + box) * 0.5f}, c, 3.0f * s);
+                    dl->AddRect({x, p.y + (h - box) * 0.5f}, {x + box, p.y + (h + box) * 0.5f}, IM_COL32(255, 255, 255, 50), 3.0f * s);
+                    x += box + 3.0f * s;
+                }
+                dl->AddText({x + 8.0f * s, p.y + (h - ImGui::GetFontSize()) * 0.5f}, ImGui::GetColorU32(ImGuiCol_Text), tr(t.name));
+                ImGui::PopID();
+            }
+            ImGui::EndCombo();
+        }
+        ImGui::SetItemTooltip(tr("Colour scheme of menus, panels and the game HUD"));
+        ImGui::SetNextItemWidth(labelW);
+        if (ImGui::SliderInt(tr("Panel opacity"), &panelOpacity_, 50, 100, "%d%%"))
+            applyTheme();
+        if (ImGui::IsItemDeactivatedAfterEdit())
+            saveSettings();
+        ImGui::SetItemTooltip(tr("Lower values let the map show through the HUD panels"));
         static constexpr const char* kLayouts[] = {"Auto", "Desktop (mouse)", "Touch"};
         ImGui::SetNextItemWidth(labelW);
         if (ImGui::Combo(tr("Layout"), &layout_, trList(kLayouts).data(), 3))
@@ -543,6 +578,10 @@ void App::drawSettings() {
             saveSettings();
         if (ImGui::Checkbox(tr("Performance stats (F3)"), &showStats_))
             saveSettings();
+#if defined(SDL_PLATFORM_ANDROID)
+        if (ImGui::Checkbox(tr("Vibrate on button taps"), &haptics_))
+            saveSettings();
+#endif
         ImGui::EndTabItem();
     }
     if (ImGui::BeginTabItem(tr("Audio"), nullptr, pick(2))) {
@@ -597,8 +636,8 @@ void App::drawSettings() {
 void App::drawLobby() {
     const float s = uiScale();
     const ImVec2 display = ImGui::GetIO().DisplaySize;
-    ImGui::GetBackgroundDrawList()->AddRectFilledMultiColor({0.0f, 0.0f}, display, IM_COL32(10, 14, 26, 255), IM_COL32(18, 10, 28, 255),
-                                                            IM_COL32(4, 4, 8, 255), IM_COL32(4, 6, 12, 255));
+    const ImU32* back = theme().backdrop;
+    ImGui::GetBackgroundDrawList()->AddRectFilledMultiColor({0.0f, 0.0f}, display, back[0], back[1], back[2], back[3]);
     const auto& info = net_.lobby();
     const bool leader = info.leader == net_.player();
     const bool multiplayer = info.maxPlayers > 1;
@@ -666,10 +705,17 @@ void App::drawLobby() {
     }
     const float rosterH = multiplayer ? std::max(150.0f * s, bodyH * 0.55f) : ImGui::GetContentRegionAvail().y - ImGui::GetFrameHeightWithSpacing() * 3.0f;
     ImGui::BeginChild("roster", {0.0f, rosterH});
-    if (ImGui::BeginTable("##roster", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_PadOuterX)) {
+    // combo widths follow the longest translated item, so no language gets cut-off names
+    auto comboWidth = [](std::initializer_list<const char*> items) {
+        float w = 0.0f;
+        for (const char* i : items)
+            w = std::max(w, ImGui::CalcTextSize(i).x);
+        return w + ImGui::GetFrameHeight() + ImGui::GetStyle().FramePadding.x * 2.0f;
+    };
+    if (ImGui::BeginTable("##roster", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_PadOuterX | ImGuiTableFlags_NoClip)) {
         ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed);
         ImGui::TableSetupColumn(tr("Player"), ImGuiTableColumnFlags_WidthStretch);
-        ImGui::TableSetupColumn(tr("Colour"), ImGuiTableColumnFlags_WidthFixed, 100.0f * s);
+        ImGui::TableSetupColumn(tr("Colour"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFrameHeight() * 2.6f);
         ImGui::TableSetupColumn(tr("Team"), ImGuiTableColumnFlags_WidthFixed, 112.0f * s);
         ImGui::TableSetupColumn(tr("Status"), ImGuiTableColumnFlags_WidthFixed, 96.0f * s);
         ImGui::TableHeadersRow();
@@ -714,11 +760,12 @@ void App::drawLobby() {
             ImGui::TextColored(toVec(me ? kGood : kText), "%s%s", p.name.c_str(), me ? tr("  (you)") : "");
             if (p.bot) {
                 const char* levels[] = {tr("Easy"), tr("Normal"), tr("Hard"), tr("Brutal")};
-                const char* styles[] = {tr("Balanced"), tr("Rush"), tr("Turtle"), tr("Armor"), tr("Artillery"), tr("Air force")};
                 const bool canEdit = info.leader == net_.player();
                 ImGui::BeginDisabled(!canEdit);
+                // level and strategy go on a second line of the cell; the table doesn't clip, so it may run under the empty colour/team cells
+                ImGui::Dummy({8.0f * s, 0.0f});
                 ImGui::SameLine();
-                ImGui::SetNextItemWidth(96.0f * s);
+                ImGui::SetNextItemWidth(comboWidth({levels[0], levels[1], levels[2], levels[3]}));
                 if (ImGui::BeginCombo("##ailevel", levels[p.aiLevel % 4])) {
                     for (int i = 0; i < 4; ++i)
                         if (ImGui::Selectable(levels[i], p.aiLevel == i))
@@ -726,8 +773,9 @@ void App::drawLobby() {
                     ImGui::EndCombo();
                 }
                 ImGui::SetItemTooltip(tr("AI difficulty: how fast it thinks, its income bonus and how carefully it attacks"));
+                const char* styles[] = {tr("Balanced"), tr("Rush"), tr("Turtle"), tr("Armor"), tr("Artillery"), tr("Air force")};
                 ImGui::SameLine();
-                ImGui::SetNextItemWidth(110.0f * s);
+                ImGui::SetNextItemWidth(comboWidth({styles[0], styles[1], styles[2], styles[3], styles[4], styles[5]}));
                 if (ImGui::BeginCombo("##aistyle", styles[p.aiStyle % std::size(styles)])) {
                     for (int i = 0; i < static_cast<int>(std::size(styles)); ++i)
                         if (ImGui::Selectable(styles[i], p.aiStyle == i))
@@ -741,7 +789,8 @@ void App::drawLobby() {
             ImGui::TableNextColumn();
             ImGui::BeginDisabled(!editable);
             ImGui::SetNextItemWidth(-1.0f);
-            if (ImGui::BeginCombo("##color", tr(kColorNames[p.color % std::size(kColorNames)]))) {
+            const ImVec2 swatchAt = ImGui::GetCursorScreenPos();
+            if (ImGui::BeginCombo("##color", "", ImGuiComboFlags_HeightLarge)) {
                 for (std::size_t i = 0; i < net::kPlayerColors.size(); ++i) {
                     const bool taken = std::any_of(info.players.begin(), info.players.end(),
                                                    [&](const auto& o) { return o.id != p.id && o.color == i; });
@@ -760,6 +809,14 @@ void App::drawLobby() {
                 }
                 ImGui::EndCombo();
             }
+            {
+                // the combo shows only a swatch of the colour; its name is in the tooltip
+                const ImVec2 fp = ImGui::GetStyle().FramePadding;
+                const float h = ImGui::GetFontSize();
+                const ImVec2 a{swatchAt.x + fp.x, swatchAt.y + fp.y};
+                ImGui::GetWindowDrawList()->AddRectFilled(a, {a.x + h * 1.5f, a.y + h}, ImGui::ColorConvertFloat4ToU32(colorVec(p.color, editable ? 1.0f : 0.6f)), 3.0f * s);
+            }
+            ImGui::SetItemTooltip("%s", tr(kColorNames[p.color % std::size(kColorNames)]));
 
             ImGui::TableNextColumn();
             ImGui::SetNextItemWidth(-1.0f);

@@ -11,6 +11,7 @@
 
 #include "icons_font_awesome.ttf.h"
 #include "render/Shaders.h"
+#include "ui/Theme.h"
 #include "roboto_regular.ttf.h"
 
 namespace vw::client {
@@ -161,36 +162,7 @@ void ImGuiLayer::applyStyle(float scale) {
     style.WindowTitleAlign = {0.5f, 0.5f};
     style.ButtonTextAlign = {0.5f, 0.5f};
 
-    const ImVec4 bg{0.045f, 0.055f, 0.085f, 0.92f};
-    const ImVec4 panel{0.08f, 0.1f, 0.15f, 1.0f};
-    const ImVec4 accent{0.24f, 0.72f, 1.0f, 1.0f};
-    const ImVec4 accentDim{0.14f, 0.38f, 0.56f, 1.0f};
-    ImVec4* c = style.Colors;
-    c[ImGuiCol_Text] = {0.9f, 0.93f, 0.97f, 1.0f};
-    c[ImGuiCol_TextDisabled] = {0.48f, 0.53f, 0.62f, 1.0f};
-    c[ImGuiCol_WindowBg] = bg;
-    c[ImGuiCol_ChildBg] = {0.0f, 0.0f, 0.0f, 0.0f};
-    c[ImGuiCol_PopupBg] = {0.06f, 0.07f, 0.11f, 0.97f};
-    c[ImGuiCol_Border] = {0.24f, 0.72f, 1.0f, 0.28f};
-    c[ImGuiCol_FrameBg] = panel;
-    c[ImGuiCol_FrameBgHovered] = {0.12f, 0.16f, 0.24f, 1.0f};
-    c[ImGuiCol_FrameBgActive] = {0.15f, 0.22f, 0.32f, 1.0f};
-    c[ImGuiCol_TitleBg] = {0.06f, 0.08f, 0.13f, 1.0f};
-    c[ImGuiCol_TitleBgActive] = {0.08f, 0.13f, 0.2f, 1.0f};
-    c[ImGuiCol_Button] = {0.11f, 0.15f, 0.23f, 1.0f};
-    c[ImGuiCol_ButtonHovered] = accentDim;
-    c[ImGuiCol_ButtonActive] = accent;
-    c[ImGuiCol_Header] = {0.12f, 0.2f, 0.3f, 1.0f};
-    c[ImGuiCol_HeaderHovered] = accentDim;
-    c[ImGuiCol_HeaderActive] = accent;
-    c[ImGuiCol_CheckMark] = accent;
-    c[ImGuiCol_SliderGrab] = accent;
-    c[ImGuiCol_SliderGrabActive] = {0.5f, 0.85f, 1.0f, 1.0f};
-    c[ImGuiCol_Separator] = {0.24f, 0.72f, 1.0f, 0.22f};
-    c[ImGuiCol_PlotHistogram] = accent;
-    c[ImGuiCol_TableHeaderBg] = {0.08f, 0.12f, 0.19f, 1.0f};
-    c[ImGuiCol_TableRowBgAlt] = {1.0f, 1.0f, 1.0f, 0.03f};
-    c[ImGuiCol_NavCursor] = accent;
+    ui::buildStyle(style);
     style.ScaleAllSizes(scale);
     ImGui::GetStyle() = style;
 }

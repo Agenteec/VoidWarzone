@@ -10,6 +10,7 @@ set(VW_CLIENT_SOURCES
     render/Gltf.cpp
     render/Shaders.cpp
     ui/ImGuiLayer.cpp
+    ui/Theme.cpp
     Ui.cpp
     UiDesktop.cpp
     UiDock.cpp

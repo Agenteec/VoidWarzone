@@ -891,6 +891,20 @@
   "air only": "solo aire",
   "ground": "tierra",
   ", splash": ", de área",
-  "Moderate": "Medias"
+  "Moderate": "Medias",
+  "Theme": "Tema",
+  "Colour scheme of menus, panels and the game HUD": "Esquema de colores de menús, paneles y la interfaz de juego",
+  "Panel opacity": "Opacidad de los paneles",
+  "Lower values let the map show through the HUD panels": "Con valores más bajos el mapa se ve a través de los paneles",
+  "Vibrate on button taps": "Vibrar al pulsar botones",
+  "Reading game data...": "Leyendo datos del juego...",
+  "Loading models and textures...": "Cargando modelos y texturas...",
+  "Loading maps and campaign...": "Cargando mapas y campaña...",
+  "Loading sounds...": "Cargando sonidos...",
+  "Ready": "Listo",
+  "Void": "Vacío",
+  "Amber": "Ámbar",
+  "Frost": "Escarcha",
+  "High contrast": "Alto contraste"
  }
 }

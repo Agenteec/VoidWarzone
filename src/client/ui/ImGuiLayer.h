@@ -22,6 +22,9 @@ public:
     void beginFrame(float dt, int width, int height, float scale);
     void endFrame(bgfx::ViewId view);
 
+    // re-applies the style (theme change) on the next frame
+    void restyle() { styleScale_ = 0.0f; }
+
     bool wantsMouse() const;
     bool wantsText() const;
 

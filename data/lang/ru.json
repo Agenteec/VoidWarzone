@@ -891,6 +891,20 @@
   "air only": "только воздух",
   "ground": "земля",
   ", splash": ", по площади",
-  "Moderate": "Средние"
+  "Moderate": "Средние",
+  "Theme": "Тема оформления",
+  "Colour scheme of menus, panels and the game HUD": "Цветовая схема меню, панелей и игрового интерфейса",
+  "Panel opacity": "Непрозрачность панелей",
+  "Lower values let the map show through the HUD panels": "Чем меньше значение, тем лучше карта видна сквозь панели",
+  "Vibrate on button taps": "Вибрация при нажатии кнопок",
+  "Reading game data...": "Чтение игровых данных...",
+  "Loading models and textures...": "Загрузка моделей и текстур...",
+  "Loading maps and campaign...": "Загрузка карт и кампании...",
+  "Loading sounds...": "Загрузка звуков...",
+  "Ready": "Готово",
+  "Void": "Пустота",
+  "Amber": "Янтарь",
+  "Frost": "Иней",
+  "High contrast": "Высокий контраст"
  }
 }
