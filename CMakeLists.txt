@@ -25,13 +25,15 @@ option(VW_BUILD_TESTS "Build tests" ${_vw_desktop})
 
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake)
 include(CompilerOptions)
+include(Data)
 include(Dependencies)
 
 add_subdirectory(src/core)
 add_subdirectory(src/net)
 
+add_subdirectory(src/server)
 if(VW_BUILD_SERVER)
-    add_subdirectory(src/server)
+    add_subdirectory(src/tools)
 endif()
 if(VW_BUILD_CLIENT)
     add_subdirectory(src/client)

@@ -1,0 +1,368 @@
+{
+ "origin": [
+  51.57685,
+  39.1162
+ ],
+ "cell": 6,
+ "width": 512,
+ "height": 352,
+ "osm": "voronezh_shilovo.osm.json",
+ "ruins": 0.12,
+ "ruinZones": [
+  {
+   "pos": [
+    378,
+    282
+   ],
+   "radius": 60,
+   "chance": 0.85
+  }
+ ],
+ "garages": [
+  {
+   "pos": [
+    205,
+    232
+   ],
+   "rows": 3,
+   "length": 18,
+   "angle": -35
+  },
+  {
+   "pos": [
+    300,
+    105
+   ],
+   "rows": 2,
+   "length": 16,
+   "angle": -35
+  }
+ ],
+ "output": "data/maps/voronezh_m1.json",
+ "map": {
+  "name": "Cold Start",
+  "theme": "winter",
+  "playerStart": {
+   "pos": [
+    30,
+    100
+   ],
+   "units": [
+    "kshm",
+    "builder_truck",
+    "builder_truck",
+    "uaz",
+    "uaz",
+    "mtlb"
+   ]
+  },
+  "defense": {
+   "startEnergy": 450,
+   "baseIncome": 1.5,
+   "waves": []
+  },
+  "resourcePoints": [
+   {
+    "name": "A",
+    "pos": [
+     150,
+     108
+    ],
+    "radius": 3.5,
+    "income": 2
+   },
+   {
+    "name": "B",
+    "pos": [
+     232,
+     82
+    ],
+    "radius": 3.5,
+    "income": 3
+   }
+  ],
+  "units": [
+   {
+    "unit": "raider_bunker",
+    "team": 1,
+    "pos": [
+     140,
+     150
+    ],
+    "tag": "outpost"
+   },
+   {
+    "unit": "raider_bunker",
+    "team": 1,
+    "pos": [
+     151,
+     160
+    ],
+    "tag": "outpost"
+   },
+   {
+    "unit": "raider_technical",
+    "team": 1,
+    "pos": [
+     147,
+     148
+    ],
+    "tag": "outpost"
+   },
+   {
+    "unit": "raider_buggy",
+    "team": 1,
+    "pos": [
+     138,
+     160
+    ],
+    "tag": "outpost"
+   },
+   {
+    "unit": "raider_camp",
+    "team": 1,
+    "pos": [
+     228,
+     252
+    ],
+    "tag": "camp"
+   },
+   {
+    "unit": "raider_bunker",
+    "team": 1,
+    "pos": [
+     218,
+     246
+    ],
+    "tag": "camp"
+   },
+   {
+    "unit": "raider_bunker",
+    "team": 1,
+    "pos": [
+     234,
+     242
+    ],
+    "tag": "camp"
+   },
+   {
+    "unit": "raider_mortar",
+    "team": 1,
+    "pos": [
+     232,
+     258
+    ],
+    "tag": "camp"
+   },
+   {
+    "unit": "raider_gatling",
+    "team": 1,
+    "pos": [
+     222,
+     256
+    ],
+    "tag": "camp"
+   },
+   {
+    "unit": "raider_rocket",
+    "team": 1,
+    "pos": [
+     238,
+     250
+    ],
+    "tag": "camp"
+   }
+  ],
+  "mission": {
+   "title": "Cold Start",
+   "briefing": "Shilovo, southern edge of Voronezh. Third winter after the Breach. Our column has come from the north with the last mobile HQ of the colony. The empty panel blocks of Shilovo are the best place for a new base - but a marauder gang holds the gas station and the garage cooperative by the main road and robs every convoy. Set up the base in the blocks, then drive the gang out.",
+   "objectives": [
+    {
+     "id": "hq",
+     "text": "Deploy the KShM as a field HQ in the Shilovo blocks",
+     "type": "build",
+     "unit": "hq",
+     "pos": [
+      105,
+      112
+     ],
+     "radius": 18
+    },
+    {
+     "id": "workshop",
+     "text": "Build a workshop",
+     "type": "build",
+     "unit": "workshop",
+     "hidden": true
+    },
+    {
+     "id": "outpost",
+     "text": "Clear the marauder outpost at the gas station",
+     "type": "destroy",
+     "tag": "outpost",
+     "hidden": true
+    },
+    {
+     "id": "camp",
+     "text": "Destroy the marauder camp by the garages",
+     "type": "destroy",
+     "tag": "camp",
+     "hidden": true
+    }
+   ],
+   "triggers": [
+    {
+     "when": "start",
+     "do": [
+      {
+       "type": "message",
+       "text": "Column, this is Command. Drive east into the Shilovo blocks and deploy the KShM there (select it, press Y). That is our new home."
+      }
+     ]
+    },
+    {
+     "when": "objective",
+     "objective": "hq",
+     "do": [
+      {
+       "type": "message",
+       "text": "The HQ is up. Now a workshop - the crane trucks can build it. We need trucks and armour."
+      },
+      {
+       "type": "reveal",
+       "objective": "workshop"
+      },
+      {
+       "type": "energy",
+       "amount": 100
+      }
+     ]
+    },
+    {
+     "when": "objective",
+     "objective": "workshop",
+     "do": [
+      {
+       "type": "message",
+       "text": "Smoke over the gas station east of the blocks. Marauders, dug in behind sandbags. Take them out."
+      },
+      {
+       "type": "reveal",
+       "objective": "outpost"
+      }
+     ]
+    },
+    {
+     "when": "time",
+     "time": 150,
+     "do": [
+      {
+       "type": "message",
+       "text": "Buggies on the main road - they have noticed us."
+      },
+      {
+       "type": "spawn",
+       "unit": "raider_buggy",
+       "count": 3,
+       "pos": [
+        200,
+        120
+       ],
+       "team": 1,
+       "target": [
+        105,
+        112
+       ],
+       "targetTag": "hq"
+      }
+     ]
+    },
+    {
+     "when": "destroyed",
+     "tag": "outpost",
+     "do": [
+      {
+       "type": "message",
+       "text": "Outpost is clear and the fuel trucks are ours. Their main camp is in the garages south-east of the road."
+      },
+      {
+       "type": "energy",
+       "amount": 250
+      },
+      {
+       "type": "reveal",
+       "objective": "camp"
+      },
+      {
+       "type": "spawn",
+       "unit": "mtlb",
+       "count": 2,
+       "pos": [
+        40,
+        110
+       ],
+       "team": 1,
+       "player": true
+      },
+      {
+       "type": "message",
+       "text": "Two MT-LBs from the old depot are joining you."
+      }
+     ]
+    },
+    {
+     "when": "area",
+     "pos": [
+      205,
+      232
+     ],
+     "radius": 22,
+     "do": [
+      {
+       "type": "message",
+       "text": "Movement in the garages! Technicals coming from the field."
+      },
+      {
+       "type": "spawn",
+       "unit": "raider_technical",
+       "count": 2,
+       "pos": [
+        270,
+        270
+       ],
+       "team": 1,
+       "target": [
+        210,
+        236
+       ]
+      },
+      {
+       "type": "spawn",
+       "unit": "raider_buggy",
+       "count": 3,
+       "pos": [
+        260,
+        300
+       ],
+       "team": 1,
+       "target": [
+        210,
+        236
+       ]
+      }
+     ]
+    },
+    {
+     "when": "destroyed",
+     "tag": "camp",
+     "do": [
+      {
+       "type": "message",
+       "text": "The camp is burning. Shilovo is ours - dig in, they will come back for it."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

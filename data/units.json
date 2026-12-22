@@ -1,0 +1,3482 @@
+{
+  "combat": {
+    "hull": {
+      "kinetic": {
+        "light": 1.25,
+        "heavy": 0.6,
+        "structure": 0.5,
+        "crystal": 1.1
+      },
+      "piercing": {
+        "light": 0.8,
+        "heavy": 1.3,
+        "structure": 0.9,
+        "crystal": 1.0
+      },
+      "explosive": {
+        "light": 1.1,
+        "heavy": 0.8,
+        "structure": 1.25,
+        "crystal": 1.0
+      },
+      "energy": {
+        "light": 1.0,
+        "heavy": 1.0,
+        "structure": 0.8,
+        "crystal": 0.7
+      },
+      "emp": {
+        "light": 0.3,
+        "heavy": 0.3,
+        "structure": 0.2,
+        "crystal": 0.3
+      }
+    },
+    "shield": {
+      "kinetic": 1.0,
+      "piercing": 0.8,
+      "explosive": 0.8,
+      "energy": 1.4,
+      "emp": 3.0
+    }
+  },
+  "units": [
+    {
+      "id": "core",
+      "name": "Core",
+      "structure": true,
+      "maxHp": 6000,
+      "armor": 5,
+      "radius": 3.0,
+      "weapon": {
+        "damage": 40,
+        "range": 9,
+        "cooldown": 1.0,
+        "projectileSpeed": 18,
+        "type": "piercing",
+        "targets": "both",
+        "slow": {
+          "move": 0.5,
+          "attack": 0.75,
+          "duration": 5
+        }
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 4.0,
+        "model": {
+          "glb": "colony_core"
+        },
+        "shot": "frost"
+      }
+    },
+    {
+      "id": "tower",
+      "name": "Guard Tower",
+      "structure": true,
+      "maxHp": 2200,
+      "armor": 4,
+      "radius": 1.0,
+      "weapon": {
+        "damage": 15,
+        "range": 8.5,
+        "cooldown": 0.45,
+        "projectileSpeed": 44,
+        "type": "kinetic",
+        "targets": "both",
+        "slow": {
+          "move": 0.65,
+          "attack": 0.85,
+          "duration": 2
+        }
+      },
+      "visual": {
+        "shape": "cylinder",
+        "height": 3.0,
+        "model": {
+          "glb": "colony_mg_tower"
+        },
+        "shot": "frost"
+      }
+    },
+    {
+      "id": "portal",
+      "name": "Void Portal",
+      "structure": true,
+      "maxHp": 14000,
+      "shield": 2000,
+      "shieldRegen": 40,
+      "armor": 6,
+      "radius": 3.0,
+      "visual": {
+        "shape": "sphere",
+        "height": 6.0,
+        "model": {
+          "glb": "void_portal",
+          "yaw": 90
+        }
+      }
+    },
+    {
+      "id": "void_pylon",
+      "name": "Crystal Pylon",
+      "structure": true,
+      "anchor": true,
+      "maxHp": 2600,
+      "shield": 400,
+      "shieldRegen": 20,
+      "armor": 4,
+      "armorType": "crystal",
+      "radius": 1.0,
+      "bounty": 60,
+      "shards": 1,
+      "weapon": {
+        "damage": 24,
+        "range": 9,
+        "cooldown": 1.2,
+        "projectileSpeed": 16,
+        "type": "energy",
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cylinder",
+        "height": 4.0,
+        "model": {
+          "glb": "void_pylon"
+        },
+        "shot": "crystal"
+      }
+    },
+    {
+      "id": "void_tower",
+      "name": "Void Spire",
+      "structure": true,
+      "maxHp": 4200,
+      "armor": 7,
+      "radius": 1.0,
+      "weapon": {
+        "damage": 75,
+        "range": 10,
+        "cooldown": 0.9,
+        "projectileSpeed": 24,
+        "type": "explosive",
+        "splash": 0.9,
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cylinder",
+        "height": 3.0,
+        "model": {
+          "glb": "void_spire"
+        },
+        "shot": "crystal"
+      }
+    },
+    {
+      "id": "void_bastion",
+      "name": "Void Bastion",
+      "structure": true,
+      "maxHp": 9000,
+      "shield": 600,
+      "shieldRegen": 15,
+      "armor": 10,
+      "radius": 1.6,
+      "weapon": {
+        "damage": 140,
+        "range": 12,
+        "cooldown": 1.1,
+        "projectileSpeed": 26,
+        "type": "energy",
+        "splash": 1.5,
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cylinder",
+        "height": 4.5,
+        "model": {
+          "glb": "void_bastion"
+        },
+        "shot": "crystal"
+      }
+    },
+    {
+      "id": "creep_melee",
+      "name": "Guard",
+      "maxHp": 150,
+      "armor": 1,
+      "armorType": "light",
+      "radius": 0.45,
+      "speed": 3.0,
+      "sight": 7,
+      "accel": 8.0,
+      "turnRate": 6.0,
+      "weapon": {
+        "damage": 13,
+        "range": 0.4,
+        "cooldown": 1.0,
+        "type": "kinetic"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 0.9,
+        "model": {
+          "glb": "colony_scout"
+        }
+      }
+    },
+    {
+      "id": "creep_ranged",
+      "name": "Rifleman",
+      "maxHp": 95,
+      "radius": 0.4,
+      "speed": 3.0,
+      "sight": 8,
+      "accel": 8.0,
+      "turnRate": 6.0,
+      "weapon": {
+        "damage": 11,
+        "range": 5,
+        "cooldown": 1.2,
+        "projectileSpeed": 24,
+        "type": "piercing"
+      },
+      "visual": {
+        "shape": "cylinder",
+        "height": 0.9,
+        "model": {
+          "glb": "colony_tank"
+        }
+      },
+      "armorType": "light"
+    },
+    {
+      "id": "void_melee",
+      "name": "Voidling",
+      "bounty": 4,
+      "maxHp": 140,
+      "armor": 1,
+      "armorType": "crystal",
+      "radius": 0.45,
+      "speed": 3.0,
+      "sight": 7,
+      "accel": 8.0,
+      "turnRate": 6.0,
+      "weapon": {
+        "damage": 12,
+        "range": 0.4,
+        "cooldown": 1.0,
+        "type": "energy"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 0.9,
+        "model": {
+          "glb": "void_crawler"
+        }
+      }
+    },
+    {
+      "id": "void_ranged",
+      "name": "Void Caster",
+      "bounty": 5,
+      "maxHp": 85,
+      "radius": 0.4,
+      "speed": 3.0,
+      "sight": 8,
+      "accel": 8.0,
+      "turnRate": 6.0,
+      "weapon": {
+        "damage": 11,
+        "range": 5,
+        "cooldown": 1.2,
+        "projectileSpeed": 14,
+        "type": "explosive",
+        "splash": 0.6,
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "sphere",
+        "height": 0.9,
+        "model": {
+          "glb": "void_stalker"
+        },
+        "shot": "crystal"
+      },
+      "armorType": "crystal"
+    },
+    {
+      "id": "void_brute",
+      "name": "Void Brute",
+      "bounty": 12,
+      "shards": 1,
+      "maxHp": 520,
+      "shield": 60,
+      "shieldRegen": 8,
+      "armor": 4,
+      "armorType": "crystal",
+      "radius": 0.75,
+      "speed": 2.4,
+      "sight": 7,
+      "accel": 3.5,
+      "turnRate": 2.6,
+      "weapon": {
+        "damage": 34,
+        "range": 0.5,
+        "cooldown": 1.6,
+        "type": "kinetic"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.5,
+        "model": {
+          "glb": "void_brute"
+        }
+      }
+    },
+    {
+      "id": "void_warden",
+      "name": "Void Warden",
+      "bounty": 120,
+      "shards": 4,
+      "loot": [
+        "warden_eye",
+        "aegis",
+        "void_blade"
+      ],
+      "maxHp": 3200,
+      "shield": 400,
+      "shieldRegen": 30,
+      "armor": 5,
+      "armorType": "crystal",
+      "radius": 1.3,
+      "speed": 2.4,
+      "sight": 9,
+      "accel": 2.2,
+      "turnRate": 1.8,
+      "weapon": {
+        "damage": 45,
+        "range": 1.0,
+        "cooldown": 1.4,
+        "type": "piercing"
+      },
+      "boss": {
+        "title": "VOID WARDEN",
+        "abilities": [
+          {
+            "type": "slam",
+            "radius": 4.0,
+            "damage": 90,
+            "cooldown": 8,
+            "windup": 1.2
+          }
+        ],
+        "enrage": {
+          "hpBelow": 0.4,
+          "speed": 1.3,
+          "damage": 1.3,
+          "cooldown": 0.8
+        }
+      },
+      "visual": {
+        "shape": "sphere",
+        "height": 2.6,
+        "model": {
+          "glb": "void_warden"
+        },
+        "shot": "crystal"
+      }
+    },
+    {
+      "id": "void_titan",
+      "name": "Void Titan",
+      "bounty": 300,
+      "shards": 8,
+      "loot": [
+        "titan_heart"
+      ],
+      "maxHp": 7500,
+      "shield": 1000,
+      "shieldRegen": 60,
+      "armor": 7,
+      "armorType": "crystal",
+      "radius": 1.7,
+      "speed": 2.1,
+      "sight": 10,
+      "accel": 1.8,
+      "turnRate": 1.5,
+      "weapon": {
+        "damage": 70,
+        "range": 1.2,
+        "cooldown": 1.5,
+        "type": "energy",
+        "splash": 1.8
+      },
+      "boss": {
+        "title": "VOID TITAN",
+        "abilities": [
+          {
+            "type": "slam",
+            "radius": 5.0,
+            "damage": 130,
+            "cooldown": 7,
+            "windup": 1.1
+          },
+          {
+            "type": "summon",
+            "unit": "void_melee",
+            "count": 5,
+            "cooldown": 15
+          }
+        ],
+        "enrage": {
+          "hpBelow": 0.5,
+          "speed": 1.4,
+          "damage": 1.5,
+          "cooldown": 0.7
+        }
+      },
+      "visual": {
+        "shape": "sphere",
+        "height": 3.4,
+        "model": {
+          "glb": "void_titan"
+        },
+        "shot": "crystal"
+      }
+    },
+    {
+      "id": "tank",
+      "name": "Tank",
+      "cost": 120,
+      "maxHp": 500,
+      "armor": 4,
+      "armorType": "heavy",
+      "radius": 0.7,
+      "speed": 4.0,
+      "sight": 9,
+      "accel": 5.0,
+      "turnRate": 3.2,
+      "skills": [
+        "siege_shot",
+        "fortify",
+        "rally",
+        "repair_field",
+        "command_aura",
+        "artillery_strike"
+      ],
+      "weapon": {
+        "damage": 35,
+        "range": 6,
+        "cooldown": 0.9,
+        "projectileSpeed": 29,
+        "type": "piercing"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_tank"
+        }
+      }
+    },
+    {
+      "id": "scout",
+      "name": "Scout",
+      "cost": 60,
+      "maxHp": 200,
+      "armor": 1,
+      "armorType": "light",
+      "radius": 0.45,
+      "speed": 6.5,
+      "sight": 10,
+      "accel": 9.0,
+      "turnRate": 6.0,
+      "skills": [
+        "blink",
+        "rapid_fire",
+        "shock_mine",
+        "drones",
+        "hunter_aura",
+        "emp_burst"
+      ],
+      "weapon": {
+        "damage": 9,
+        "range": 4,
+        "cooldown": 0.3,
+        "projectileSpeed": 52,
+        "type": "kinetic",
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "sphere",
+        "height": 0.8,
+        "model": {
+          "glb": "colony_scout"
+        }
+      }
+    },
+    {
+      "id": "tank_assault",
+      "name": "Assault Tank",
+      "maxHp": 800,
+      "armor": 7,
+      "armorType": "heavy",
+      "radius": 0.7,
+      "speed": 3.4,
+      "sight": 9,
+      "accel": 4.0,
+      "turnRate": 2.8,
+      "skills": [
+        "siege_shot",
+        "fortify",
+        "rally",
+        "repair_field",
+        "command_aura",
+        "artillery_strike"
+      ],
+      "weapon": {
+        "type": "piercing",
+        "damage": 58,
+        "range": 6,
+        "cooldown": 1.15,
+        "projectileSpeed": 26
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_tank_assault"
+        }
+      },
+      "refit": {
+        "from": "tank",
+        "cost": 150
+      }
+    },
+    {
+      "id": "tank_siege",
+      "name": "Siege Tank",
+      "maxHp": 1150,
+      "armor": 9,
+      "armorType": "heavy",
+      "radius": 0.7,
+      "speed": 2.9,
+      "sight": 9,
+      "accel": 3.2,
+      "turnRate": 2.2,
+      "skills": [
+        "siege_shot",
+        "fortify",
+        "rally",
+        "repair_field",
+        "command_aura",
+        "artillery_strike"
+      ],
+      "weapon": {
+        "type": "piercing",
+        "damage": 95,
+        "range": 7,
+        "cooldown": 1.5,
+        "projectileSpeed": 20,
+        "splash": 1.0
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_tank_siege"
+        }
+      },
+      "refit": {
+        "from": "tank_assault",
+        "cost": 220,
+        "rank": "hero"
+      }
+    },
+    {
+      "id": "tank_rocket",
+      "name": "Rocket Tank",
+      "maxHp": 420,
+      "armor": 3,
+      "armorType": "heavy",
+      "radius": 0.7,
+      "speed": 4.0,
+      "sight": 9,
+      "accel": 5.0,
+      "turnRate": 3.2,
+      "skills": [
+        "siege_shot",
+        "fortify",
+        "rally",
+        "repair_field",
+        "command_aura",
+        "artillery_strike"
+      ],
+      "weapon": {
+        "type": "explosive",
+        "damage": 46,
+        "range": 9.5,
+        "cooldown": 1.8,
+        "projectileSpeed": 18,
+        "splash": 1.6
+      },
+      "visual": {
+        "shot": "rocket",
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_tank_rocket"
+        }
+      },
+      "refit": {
+        "from": "tank",
+        "cost": 160
+      }
+    },
+    {
+      "id": "tank_artillery",
+      "name": "Artillery Tank",
+      "maxHp": 480,
+      "armor": 3,
+      "armorType": "heavy",
+      "radius": 0.7,
+      "speed": 4.0,
+      "sight": 9,
+      "accel": 5.0,
+      "turnRate": 3.2,
+      "skills": [
+        "siege_shot",
+        "fortify",
+        "rally",
+        "repair_field",
+        "command_aura",
+        "artillery_strike"
+      ],
+      "weapon": {
+        "type": "explosive",
+        "damage": 95,
+        "range": 13,
+        "cooldown": 3.0,
+        "projectileSpeed": 16,
+        "splash": 2.4
+      },
+      "visual": {
+        "shot": "mortar",
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_tank_artillery"
+        }
+      },
+      "refit": {
+        "from": "tank_rocket",
+        "cost": 240,
+        "rank": "hero"
+      }
+    },
+    {
+      "id": "tank_missile",
+      "name": "Missile Tank",
+      "maxHp": 520,
+      "armor": 3,
+      "armorType": "heavy",
+      "radius": 0.7,
+      "speed": 4.0,
+      "sight": 9,
+      "accel": 5.0,
+      "turnRate": 3.2,
+      "skills": [
+        "siege_shot",
+        "fortify",
+        "rally",
+        "repair_field",
+        "command_aura",
+        "artillery_strike"
+      ],
+      "weapon": {
+        "type": "explosive",
+        "damage": 40,
+        "range": 10,
+        "cooldown": 1.1,
+        "projectileSpeed": 24,
+        "splash": 1.0,
+        "targets": "both"
+      },
+      "visual": {
+        "shot": "missile",
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_tank_missile"
+        }
+      },
+      "refit": {
+        "from": "tank_rocket",
+        "cost": 220,
+        "rank": "hero"
+      }
+    },
+    {
+      "id": "tank_radar",
+      "name": "Radar Tank",
+      "maxHp": 450,
+      "armor": 4,
+      "armorType": "heavy",
+      "radius": 0.7,
+      "speed": 4.0,
+      "sight": 16,
+      "accel": 5.0,
+      "turnRate": 3.2,
+      "skills": [
+        "siege_shot",
+        "fortify",
+        "rally",
+        "repair_field",
+        "command_aura",
+        "artillery_strike"
+      ],
+      "weapon": {
+        "type": "kinetic",
+        "damage": 14,
+        "range": 7,
+        "cooldown": 0.4,
+        "projectileSpeed": 56,
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_tank_radar"
+        }
+      },
+      "refit": {
+        "from": "tank",
+        "cost": 120
+      },
+      "auras": [
+        "radar_aura"
+      ]
+    },
+    {
+      "id": "tank_sensor",
+      "name": "Sensor Tank",
+      "maxHp": 520,
+      "armor": 4,
+      "armorType": "heavy",
+      "radius": 0.7,
+      "speed": 4.0,
+      "sight": 20,
+      "accel": 5.0,
+      "turnRate": 3.2,
+      "skills": [
+        "siege_shot",
+        "fortify",
+        "rally",
+        "repair_field",
+        "command_aura",
+        "artillery_strike"
+      ],
+      "weapon": {
+        "type": "kinetic",
+        "damage": 14,
+        "range": 7,
+        "cooldown": 0.4,
+        "projectileSpeed": 56,
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_tank_sensor"
+        }
+      },
+      "refit": {
+        "from": "tank_radar",
+        "cost": 200,
+        "rank": "hero"
+      },
+      "auras": [
+        "radar_aura2"
+      ]
+    },
+    {
+      "id": "tank_command",
+      "name": "Command Tank",
+      "maxHp": 650,
+      "armor": 5,
+      "armorType": "heavy",
+      "radius": 0.7,
+      "speed": 4.0,
+      "sight": 9,
+      "accel": 5.0,
+      "turnRate": 3.2,
+      "skills": [
+        "siege_shot",
+        "fortify",
+        "rally",
+        "repair_field",
+        "command_aura",
+        "artillery_strike"
+      ],
+      "weapon": {
+        "type": "piercing",
+        "damage": 30,
+        "range": 6,
+        "cooldown": 0.9,
+        "projectileSpeed": 29
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_tank_command"
+        }
+      },
+      "refit": {
+        "from": "tank",
+        "cost": 180
+      },
+      "auras": [
+        "command_link"
+      ]
+    },
+    {
+      "id": "tank_warlord",
+      "name": "Warlord",
+      "maxHp": 900,
+      "armor": 7,
+      "armorType": "heavy",
+      "radius": 0.7,
+      "speed": 4.0,
+      "sight": 9,
+      "accel": 5.0,
+      "turnRate": 3.2,
+      "skills": [
+        "siege_shot",
+        "fortify",
+        "rally",
+        "repair_field",
+        "command_aura",
+        "artillery_strike"
+      ],
+      "weapon": {
+        "type": "piercing",
+        "damage": 30,
+        "range": 6,
+        "cooldown": 0.9,
+        "projectileSpeed": 29
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_tank_warlord"
+        }
+      },
+      "refit": {
+        "from": "tank_command",
+        "cost": 260,
+        "rank": "hero"
+      },
+      "auras": [
+        "command_link2"
+      ]
+    },
+    {
+      "id": "tank_repair",
+      "name": "Repair Tank",
+      "maxHp": 550,
+      "armor": 5,
+      "armorType": "heavy",
+      "radius": 0.7,
+      "speed": 4.0,
+      "sight": 9,
+      "accel": 5.0,
+      "turnRate": 3.2,
+      "skills": [
+        "siege_shot",
+        "fortify",
+        "rally",
+        "repair_field",
+        "command_aura",
+        "artillery_strike"
+      ],
+      "weapon": {
+        "type": "kinetic",
+        "damage": 10,
+        "range": 5,
+        "cooldown": 0.4,
+        "projectileSpeed": 52
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_tank_repair"
+        }
+      },
+      "refit": {
+        "from": "tank",
+        "cost": 140
+      },
+      "repair": 14,
+      "repairRange": 6
+    },
+    {
+      "id": "tank_mechanic",
+      "name": "Field Mechanic",
+      "maxHp": 700,
+      "armor": 5,
+      "armorType": "heavy",
+      "radius": 0.7,
+      "speed": 4.0,
+      "sight": 9,
+      "accel": 5.0,
+      "turnRate": 3.2,
+      "skills": [
+        "siege_shot",
+        "fortify",
+        "rally",
+        "repair_field",
+        "command_aura",
+        "artillery_strike"
+      ],
+      "weapon": {
+        "type": "kinetic",
+        "damage": 10,
+        "range": 5,
+        "cooldown": 0.4,
+        "projectileSpeed": 52
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_tank_mechanic"
+        }
+      },
+      "refit": {
+        "from": "tank_repair",
+        "cost": 220,
+        "rank": "hero"
+      },
+      "repair": 28,
+      "repairRange": 8,
+      "shield": 120,
+      "shieldRegen": 10
+    },
+    {
+      "id": "scout_raider",
+      "name": "Raider",
+      "maxHp": 230,
+      "armor": 1,
+      "armorType": "light",
+      "radius": 0.45,
+      "speed": 7.5,
+      "sight": 10,
+      "accel": 11.0,
+      "turnRate": 6.0,
+      "skills": [
+        "blink",
+        "rapid_fire",
+        "shock_mine",
+        "drones",
+        "hunter_aura",
+        "emp_burst"
+      ],
+      "weapon": {
+        "type": "kinetic",
+        "damage": 8,
+        "range": 4,
+        "cooldown": 0.2,
+        "projectileSpeed": 56,
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "sphere",
+        "height": 0.8,
+        "model": {
+          "glb": "colony_scout_raider"
+        }
+      },
+      "refit": {
+        "from": "scout",
+        "cost": 80
+      }
+    },
+    {
+      "id": "scout_hunter",
+      "name": "Hunter",
+      "maxHp": 300,
+      "armor": 1,
+      "armorType": "light",
+      "radius": 0.45,
+      "speed": 8.2,
+      "sight": 10,
+      "accel": 11.0,
+      "turnRate": 6.0,
+      "skills": [
+        "blink",
+        "rapid_fire",
+        "shock_mine",
+        "drones",
+        "hunter_aura",
+        "emp_burst"
+      ],
+      "weapon": {
+        "type": "kinetic",
+        "damage": 11,
+        "range": 4.5,
+        "cooldown": 0.18,
+        "projectileSpeed": 60,
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "sphere",
+        "height": 0.8,
+        "model": {
+          "glb": "colony_scout_hunter"
+        }
+      },
+      "refit": {
+        "from": "scout_raider",
+        "cost": 150,
+        "rank": "hero"
+      }
+    },
+    {
+      "id": "scout_emp",
+      "name": "EMP Scout",
+      "maxHp": 190,
+      "armor": 1,
+      "armorType": "light",
+      "radius": 0.45,
+      "speed": 6.5,
+      "sight": 10,
+      "accel": 9.0,
+      "turnRate": 6.0,
+      "skills": [
+        "blink",
+        "rapid_fire",
+        "shock_mine",
+        "drones",
+        "hunter_aura",
+        "emp_burst"
+      ],
+      "weapon": {
+        "type": "emp",
+        "damage": 30,
+        "range": 5,
+        "cooldown": 0.8,
+        "projectileSpeed": 24
+      },
+      "visual": {
+        "shape": "sphere",
+        "height": 0.8,
+        "model": {
+          "glb": "colony_scout_emp"
+        }
+      },
+      "refit": {
+        "from": "scout",
+        "cost": 90
+      }
+    },
+    {
+      "id": "scout_jammer",
+      "name": "Jammer",
+      "maxHp": 260,
+      "armor": 1,
+      "armorType": "light",
+      "radius": 0.45,
+      "speed": 6.5,
+      "sight": 10,
+      "accel": 9.0,
+      "turnRate": 6.0,
+      "skills": [
+        "blink",
+        "rapid_fire",
+        "shock_mine",
+        "drones",
+        "hunter_aura",
+        "emp_burst"
+      ],
+      "weapon": {
+        "type": "emp",
+        "damage": 45,
+        "range": 5.5,
+        "cooldown": 0.9,
+        "projectileSpeed": 24,
+        "splash": 1.5
+      },
+      "visual": {
+        "shape": "sphere",
+        "height": 0.8,
+        "model": {
+          "glb": "colony_scout_jammer"
+        }
+      },
+      "refit": {
+        "from": "scout_emp",
+        "cost": 170,
+        "rank": "hero"
+      }
+    },
+    {
+      "id": "engineer",
+      "name": "Engineer",
+      "cost": 50,
+      "maxHp": 160,
+      "armor": 2,
+      "armorType": "light",
+      "radius": 0.45,
+      "speed": 4.5,
+      "sight": 8,
+      "accel": 10.0,
+      "turnRate": 7.0,
+      "builder": true,
+      "visual": {
+        "shape": "cube",
+        "height": 0.8,
+        "model": {
+          "glb": "colony_engineer"
+        }
+      }
+    },
+    {
+      "id": "gunship",
+      "name": "Gunship",
+      "cost": 180,
+      "maxHp": 380,
+      "armor": 2,
+      "armorType": "light",
+      "radius": 0.7,
+      "speed": 6.0,
+      "sight": 10,
+      "accel": 6.0,
+      "turnRate": 3.5,
+      "air": true,
+      "weapon": {
+        "type": "kinetic",
+        "damage": 14,
+        "range": 5,
+        "cooldown": 0.25,
+        "projectileSpeed": 60,
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_gunship"
+        }
+      }
+    },
+    {
+      "id": "gunship_rocket",
+      "name": "Rocket Gunship",
+      "maxHp": 400,
+      "armor": 2,
+      "armorType": "light",
+      "radius": 0.7,
+      "speed": 6.0,
+      "sight": 10,
+      "accel": 6.0,
+      "turnRate": 3.5,
+      "air": true,
+      "weapon": {
+        "type": "explosive",
+        "damage": 32,
+        "range": 6,
+        "cooldown": 1.0,
+        "projectileSpeed": 22,
+        "splash": 1.2,
+        "targets": "ground"
+      },
+      "visual": {
+        "shot": "rocket",
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_gunship_rocket"
+        }
+      },
+      "refit": {
+        "from": "gunship",
+        "cost": 160
+      }
+    },
+    {
+      "id": "gunship_interceptor",
+      "name": "Interceptor",
+      "maxHp": 340,
+      "armor": 2,
+      "armorType": "light",
+      "radius": 0.7,
+      "speed": 7.5,
+      "sight": 10,
+      "accel": 6.0,
+      "turnRate": 3.5,
+      "air": true,
+      "weapon": {
+        "type": "kinetic",
+        "damage": 12,
+        "range": 6,
+        "cooldown": 0.15,
+        "projectileSpeed": 64,
+        "targets": "air"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_gunship_interceptor"
+        }
+      },
+      "refit": {
+        "from": "gunship",
+        "cost": 140
+      }
+    },
+    {
+      "id": "air_transport",
+      "name": "Air Transport",
+      "cost": 150,
+      "maxHp": 600,
+      "armor": 3,
+      "armorType": "heavy",
+      "radius": 1.2,
+      "speed": 5.5,
+      "sight": 9,
+      "accel": 5.0,
+      "turnRate": 2.5,
+      "air": true,
+      "transport": 6,
+      "visual": {
+        "shape": "cube",
+        "height": 1.4,
+        "model": {
+          "glb": "colony_transport"
+        }
+      }
+    },
+    {
+      "id": "drone",
+      "name": "Drone",
+      "maxHp": 120,
+      "radius": 0.35,
+      "speed": 6.0,
+      "sight": 8,
+      "accel": 12.0,
+      "turnRate": 9.0,
+      "weapon": {
+        "damage": 14,
+        "range": 4,
+        "cooldown": 0.6,
+        "projectileSpeed": 48,
+        "type": "kinetic"
+      },
+      "visual": {
+        "shape": "sphere",
+        "height": 0.5,
+        "model": {
+          "glb": "colony_gunship_interceptor"
+        }
+      },
+      "armorType": "light"
+    },
+    {
+      "id": "cannon_tower",
+      "name": "Hardpoint",
+      "structure": true,
+      "maxHp": 3600,
+      "armor": 8,
+      "radius": 1.2,
+      "weapon": {
+        "damage": 62,
+        "range": 10,
+        "cooldown": 1.5,
+        "projectileSpeed": 29,
+        "turnRate": 2.5,
+        "type": "piercing"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 3.0,
+        "model": {
+          "glb": "colony_heavy_bunker"
+        }
+      }
+    },
+    {
+      "id": "factory",
+      "name": "Factory",
+      "structure": true,
+      "maxHp": 6500,
+      "armor": 6,
+      "radius": 2.6,
+      "visual": {
+        "shape": "cube",
+        "height": 4.0,
+        "model": {
+          "glb": "colony_factory"
+        }
+      }
+    },
+    {
+      "id": "generator",
+      "name": "Power Generator",
+      "structure": true,
+      "maxHp": 4000,
+      "armor": 5,
+      "radius": 2.0,
+      "income": 0.75,
+      "visual": {
+        "shape": "cube",
+        "height": 4.0,
+        "model": {
+          "glb": "colony_generator"
+        }
+      }
+    },
+    {
+      "id": "lab",
+      "lab": true,
+      "name": "Research Facility",
+      "structure": true,
+      "maxHp": 4500,
+      "armor": 5,
+      "radius": 2.4,
+      "visual": {
+        "shape": "cube",
+        "height": 3.5,
+        "model": {
+          "glb": "colony_lab"
+        }
+      }
+    },
+    {
+      "id": "void_citadel",
+      "name": "Void Citadel",
+      "structure": true,
+      "maxHp": 8000,
+      "shield": 800,
+      "shieldRegen": 20,
+      "armor": 9,
+      "radius": 2.0,
+      "weapon": {
+        "damage": 115,
+        "range": 11,
+        "cooldown": 1.2,
+        "projectileSpeed": 24,
+        "turnRate": 2.5,
+        "type": "piercing"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 5.0,
+        "model": {
+          "glb": "void_citadel"
+        },
+        "shot": "crystal"
+      }
+    },
+    {
+      "id": "void_mortar",
+      "name": "Void Mortar Pit",
+      "structure": true,
+      "maxHp": 3800,
+      "armor": 6,
+      "radius": 1.4,
+      "weapon": {
+        "damage": 55,
+        "range": 15,
+        "cooldown": 2.2,
+        "projectileSpeed": 13,
+        "turnRate": 2.0,
+        "type": "explosive",
+        "splash": 2.2
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 3.0,
+        "model": {
+          "glb": "void_mortar"
+        },
+        "shot": "crystal"
+      }
+    },
+    {
+      "id": "void_factory",
+      "name": "Void Factory",
+      "structure": true,
+      "maxHp": 8000,
+      "armor": 8,
+      "radius": 2.6,
+      "visual": {
+        "shape": "cube",
+        "height": 4.0,
+        "model": {
+          "glb": "void_factory"
+        }
+      }
+    },
+    {
+      "id": "void_generator",
+      "name": "Void Generator",
+      "structure": true,
+      "maxHp": 5000,
+      "armor": 6,
+      "radius": 2.0,
+      "visual": {
+        "shape": "cube",
+        "height": 4.0,
+        "model": {
+          "glb": "void_generator"
+        }
+      }
+    },
+    {
+      "id": "void_lab",
+      "name": "Void Laboratory",
+      "structure": true,
+      "maxHp": 5500,
+      "armor": 6,
+      "radius": 2.4,
+      "visual": {
+        "shape": "cube",
+        "height": 3.5,
+        "model": {
+          "glb": "void_lab"
+        }
+      }
+    },
+    {
+      "id": "wall",
+      "name": "Concrete Blocks",
+      "structure": true,
+      "buildable": true,
+      "cost": 15,
+      "maxHp": 1600,
+      "armor": 10,
+      "radius": 0.5,
+      "visual": {
+        "shape": "cube",
+        "height": 1.4,
+        "model": {
+          "glb": "colony_wall"
+        }
+      },
+      "wall": true,
+      "priority": 0.2,
+      "buildTime": 3,
+      "classes": [
+        "defense"
+      ]
+    },
+    {
+      "id": "gun_tower",
+      "name": "MG Nest",
+      "structure": true,
+      "buildable": true,
+      "cost": 90,
+      "maxHp": 1300,
+      "armor": 4,
+      "radius": 0.9,
+      "weapon": {
+        "damage": 13,
+        "range": 8,
+        "cooldown": 0.45,
+        "projectileSpeed": 44,
+        "type": "kinetic",
+        "targets": "both",
+        "slow": {
+          "move": 0.65,
+          "attack": 0.85,
+          "duration": 2
+        }
+      },
+      "visual": {
+        "shape": "cylinder",
+        "height": 3.0,
+        "model": {
+          "glb": "colony_mg_nest"
+        },
+        "shot": "frost"
+      },
+      "buildTime": 8,
+      "classes": [
+        "defense"
+      ]
+    },
+    {
+      "id": "cannon_hardpoint",
+      "name": "Pillbox",
+      "structure": true,
+      "buildable": true,
+      "cost": 220,
+      "maxHp": 2600,
+      "armor": 8,
+      "radius": 1.0,
+      "weapon": {
+        "damage": 60,
+        "range": 10,
+        "cooldown": 1.6,
+        "projectileSpeed": 24,
+        "type": "piercing",
+        "splash": 0.8
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 3.0,
+        "model": {
+          "glb": "colony_pillbox"
+        }
+      },
+      "buildTime": 14,
+      "classes": [
+        "defense"
+      ]
+    },
+    {
+      "id": "zu23",
+      "name": "ZU-23 AA",
+      "structure": true,
+      "buildable": true,
+      "cost": 160,
+      "maxHp": 1100,
+      "armor": 3,
+      "radius": 0.9,
+      "buildTime": 9,
+      "weapon": {
+        "damage": 14,
+        "range": 11,
+        "cooldown": 0.25,
+        "projectileSpeed": 64,
+        "type": "kinetic",
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cylinder",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_zu23"
+        }
+      },
+      "classes": [
+        "aa",
+        "defense"
+      ]
+    },
+    {
+      "id": "mortar_pit",
+      "name": "Mortar Pit",
+      "structure": true,
+      "buildable": true,
+      "cost": 180,
+      "sight": 13,
+      "maxHp": 1000,
+      "armor": 3,
+      "radius": 0.9,
+      "buildTime": 10,
+      "weapon": {
+        "damage": 45,
+        "range": 12,
+        "cooldown": 3.0,
+        "projectileSpeed": 11,
+        "type": "explosive",
+        "splash": 1.6,
+        "targets": "ground"
+      },
+      "visual": {
+        "shot": "mortar",
+        "shape": "cylinder",
+        "height": 0.8,
+        "model": {
+          "glb": "colony_mortar_pit"
+        }
+      },
+      "classes": [
+        "artillery",
+        "defense"
+      ]
+    },
+    {
+      "id": "power_plant",
+      "name": "Diesel Generator",
+      "structure": true,
+      "buildable": true,
+      "cost": 200,
+      "maxHp": 2400,
+      "armor": 6,
+      "radius": 1.4,
+      "income": 1.5,
+      "visual": {
+        "shape": "cube",
+        "height": 3.5,
+        "model": {
+          "glb": "colony_diesel"
+        }
+      },
+      "buildTime": 14
+    },
+    {
+      "id": "workshop",
+      "name": "Workshop",
+      "structure": true,
+      "buildable": true,
+      "cost": 220,
+      "maxHp": 3200,
+      "armor": 5,
+      "radius": 2.1,
+      "buildTime": 16,
+      "visual": {
+        "shape": "cube",
+        "height": 2.2,
+        "model": {
+          "glb": "colony_workshop"
+        }
+      }
+    },
+    {
+      "id": "laboratory",
+      "lab": true,
+      "name": "Laboratory",
+      "structure": true,
+      "buildable": true,
+      "cost": 260,
+      "maxHp": 2400,
+      "armor": 4,
+      "radius": 1.9,
+      "buildTime": 18,
+      "visual": {
+        "shape": "cube",
+        "height": 2.0,
+        "model": {
+          "glb": "colony_laboratory"
+        }
+      }
+    },
+    {
+      "id": "tank_shop",
+      "name": "Tank Shop",
+      "structure": true,
+      "buildable": true,
+      "cost": 320,
+      "maxHp": 4200,
+      "armor": 6,
+      "radius": 2.6,
+      "buildTime": 22,
+      "requires": "laboratory",
+      "visual": {
+        "shape": "cube",
+        "height": 2.8,
+        "model": {
+          "glb": "colony_tank_shop"
+        }
+      }
+    },
+    {
+      "id": "repair_bay",
+      "name": "Repair Bay",
+      "structure": true,
+      "buildable": true,
+      "cost": 160,
+      "maxHp": 2000,
+      "armor": 4,
+      "radius": 1.7,
+      "buildTime": 12,
+      "repair": 30,
+      "repairRange": 4,
+      "visual": {
+        "shape": "cube",
+        "height": 2.6,
+        "model": {
+          "glb": "colony_repair_bay"
+        }
+      }
+    },
+    {
+      "id": "auto_factory",
+      "name": "Factory",
+      "structure": true,
+      "buildable": true,
+      "cost": 300,
+      "maxHp": 4000,
+      "armor": 6,
+      "radius": 2.0,
+      "produce": {
+        "unit": "scout",
+        "interval": 18,
+        "max": 3
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 3.5,
+        "model": {
+          "glb": "colony_factory"
+        }
+      },
+      "buildTime": 18
+    },
+    {
+      "id": "raider_buggy",
+      "name": "Marauder Buggy",
+      "maxHp": 150,
+      "armor": 0,
+      "armorType": "light",
+      "radius": 0.5,
+      "speed": 5.5,
+      "sight": 9,
+      "bounty": 12,
+      "accel": 8.0,
+      "turnRate": 5.0,
+      "weapon": {
+        "damage": 7,
+        "range": 5.5,
+        "cooldown": 0.3,
+        "projectileSpeed": 52,
+        "type": "kinetic",
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "sphere",
+        "height": 0.9,
+        "tint": [
+          0.86,
+          0.46,
+          0.16
+        ],
+        "model": {
+          "glb": "real_vaz2106",
+          "turret": "raider_buggy"
+        }
+      }
+    },
+    {
+      "id": "raider_technical",
+      "name": "Technical",
+      "maxHp": 320,
+      "armor": 1,
+      "armorType": "light",
+      "radius": 0.65,
+      "speed": 3.8,
+      "sight": 10,
+      "bounty": 20,
+      "accel": 5.0,
+      "turnRate": 3.0,
+      "weapon": {
+        "damage": 13,
+        "range": 7,
+        "cooldown": 0.4,
+        "projectileSpeed": 56,
+        "type": "kinetic",
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.2,
+        "tint": [
+          0.86,
+          0.46,
+          0.16
+        ],
+        "model": {
+          "glb": "real_jeep_gun"
+        }
+      }
+    },
+    {
+      "id": "raider_mortar",
+      "name": "Mortar Truck",
+      "maxHp": 240,
+      "armor": 1,
+      "armorType": "light",
+      "radius": 0.65,
+      "speed": 3.0,
+      "sight": 11,
+      "bounty": 25,
+      "accel": 4.0,
+      "turnRate": 2.5,
+      "weapon": {
+        "damage": 38,
+        "range": 11,
+        "cooldown": 3.2,
+        "projectileSpeed": 11,
+        "type": "explosive",
+        "splash": 1.6,
+        "targets": "ground"
+      },
+      "visual": {
+        "shot": "mortar",
+        "shape": "cube",
+        "height": 1.2,
+        "tint": [
+          0.86,
+          0.46,
+          0.16
+        ],
+        "model": {
+          "glb": "raider_mortar"
+        }
+      }
+    },
+    {
+      "id": "raider_bunker",
+      "name": "Sandbag Bunker",
+      "structure": true,
+      "maxHp": 1100,
+      "armor": 3,
+      "radius": 1.2,
+      "bounty": 40,
+      "weapon": {
+        "damage": 11,
+        "range": 8,
+        "cooldown": 0.4,
+        "projectileSpeed": 56,
+        "type": "kinetic",
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cylinder",
+        "height": 1.2,
+        "tint": [
+          0.86,
+          0.46,
+          0.16
+        ],
+        "model": {
+          "glb": "raider_bunker"
+        }
+      }
+    },
+    {
+      "id": "raider_camp",
+      "name": "Marauder Camp",
+      "structure": true,
+      "maxHp": 2600,
+      "armor": 3,
+      "radius": 2.4,
+      "bounty": 120,
+      "shards": 2,
+      "produce": {
+        "unit": "raider_buggy",
+        "interval": 40,
+        "max": 3
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.6,
+        "tint": [
+          0.86,
+          0.46,
+          0.16
+        ],
+        "model": {
+          "glb": "raider_camp"
+        }
+      }
+    },
+    {
+      "id": "kshm",
+      "name": "Mobile HQ (KShM)",
+      "maxHp": 1100,
+      "armor": 3,
+      "armorType": "heavy",
+      "radius": 0.85,
+      "speed": 2.6,
+      "sight": 11,
+      "accel": 3.0,
+      "turnRate": 2.0,
+      "deploy": "hq",
+      "priority": 4,
+      "visual": {
+        "shape": "cube",
+        "height": 1.6,
+        "model": {
+          "glb": "colony_kshm"
+        }
+      },
+      "classes": [
+        "support"
+      ]
+    },
+    {
+      "id": "hq",
+      "name": "Field HQ",
+      "structure": true,
+      "buildable": true,
+      "deployOnly": true,
+      "maxHp": 4200,
+      "armor": 5,
+      "radius": 2.1,
+      "sight": 13,
+      "income": 0.6,
+      "undeploy": "kshm",
+      "priority": 2,
+      "visual": {
+        "shape": "cube",
+        "height": 2.0,
+        "model": {
+          "glb": "colony_hq"
+        }
+      }
+    },
+    {
+      "id": "builder_truck",
+      "name": "Crane Truck",
+      "cost": 70,
+      "maxHp": 300,
+      "armor": 2,
+      "armorType": "light",
+      "radius": 0.65,
+      "speed": 4.2,
+      "sight": 8,
+      "accel": 6.0,
+      "turnRate": 4.0,
+      "builder": true,
+      "producedAt": [
+        "workshop"
+      ],
+      "visual": {
+        "shape": "cube",
+        "height": 1.4,
+        "model": {
+          "glb": "colony_crane_truck"
+        }
+      },
+      "repair": 15,
+      "repairRange": 3,
+      "classes": [
+        "light",
+        "support"
+      ]
+    },
+    {
+      "id": "uaz",
+      "name": "UAZ (MG)",
+      "cost": 60,
+      "maxHp": 220,
+      "armor": 1,
+      "armorType": "light",
+      "radius": 0.5,
+      "speed": 6.8,
+      "sight": 10,
+      "accel": 9.0,
+      "turnRate": 5.5,
+      "skills": [
+        "blink",
+        "rapid_fire",
+        "shock_mine",
+        "drones",
+        "hunter_aura",
+        "emp_burst"
+      ],
+      "producedAt": [
+        "workshop"
+      ],
+      "weapon": {
+        "damage": 10,
+        "range": 5.5,
+        "cooldown": 0.3,
+        "projectileSpeed": 52,
+        "type": "kinetic",
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "sphere",
+        "height": 1.0,
+        "model": {
+          "glb": "real_uaz469",
+          "turret": "colony_uaz"
+        }
+      },
+      "classes": [
+        "light",
+        "recon"
+      ]
+    },
+    {
+      "id": "mtlb",
+      "name": "MT-LB (23 mm)",
+      "cost": 135,
+      "maxHp": 400,
+      "armor": 2,
+      "armorType": "heavy",
+      "radius": 0.66,
+      "speed": 4.6,
+      "sight": 9,
+      "accel": 6.0,
+      "turnRate": 3.6,
+      "skills": [
+        "siege_shot",
+        "fortify",
+        "rally",
+        "repair_field",
+        "command_aura",
+        "artillery_strike"
+      ],
+      "producedAt": [
+        "workshop",
+        "tank_shop"
+      ],
+      "weapon": {
+        "damage": 13,
+        "range": 6.5,
+        "cooldown": 0.38,
+        "projectileSpeed": 51,
+        "type": "piercing",
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_mtlb"
+        }
+      },
+      "classes": [
+        "armor",
+        "light"
+      ]
+    },
+    {
+      "id": "tractor_tank",
+      "name": "T-26 Restored",
+      "cost": 170,
+      "maxHp": 620,
+      "armor": 4,
+      "armorType": "heavy",
+      "radius": 0.72,
+      "speed": 3.2,
+      "sight": 9,
+      "accel": 4.0,
+      "turnRate": 2.6,
+      "skills": [
+        "siege_shot",
+        "fortify",
+        "rally",
+        "repair_field",
+        "command_aura",
+        "artillery_strike"
+      ],
+      "producedAt": [
+        "tank_shop"
+      ],
+      "weapon": {
+        "damage": 42,
+        "range": 7,
+        "cooldown": 1.7,
+        "projectileSpeed": 31,
+        "type": "piercing",
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.4,
+        "model": {
+          "glb": "real_t26"
+        }
+      },
+      "classes": [
+        "armor",
+        "tank"
+      ]
+    },
+    {
+      "id": "grad",
+      "name": "BM-21 Grad",
+      "cost": 230,
+      "maxHp": 480,
+      "armor": 1,
+      "armorType": "heavy",
+      "radius": 0.75,
+      "speed": 2.8,
+      "sight": 18,
+      "accel": 3.0,
+      "turnRate": 2.2,
+      "producedAt": [
+        "tank_shop"
+      ],
+      "produceTime": 18,
+      "weapon": {
+        "type": "explosive",
+        "damage": 20,
+        "range": 17,
+        "cooldown": 11,
+        "projectileSpeed": 15,
+        "splash": 1.5,
+        "burst": 12,
+        "burstGap": 0.09,
+        "spread": 2.6,
+        "turnRate": 2.0,
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.4,
+        "shot": "rocket",
+        "model": {
+          "glb": "colony_grad"
+        }
+      },
+      "classes": [
+        "artillery",
+        "missile"
+      ]
+    },
+    {
+      "id": "atgm_uaz",
+      "name": "UAZ Konkurs",
+      "cost": 120,
+      "maxHp": 200,
+      "armor": 1,
+      "armorType": "light",
+      "radius": 0.5,
+      "speed": 6.2,
+      "sight": 11,
+      "accel": 8.0,
+      "turnRate": 5.0,
+      "producedAt": [
+        "workshop"
+      ],
+      "produceTime": 9,
+      "weapon": {
+        "type": "piercing",
+        "damage": 95,
+        "range": 10,
+        "cooldown": 4.5,
+        "projectileSpeed": 13,
+        "guided": 3.5,
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "sphere",
+        "height": 1.0,
+        "shot": "missile",
+        "model": {
+          "glb": "real_uaz469",
+          "turret": "colony_atgm"
+        }
+      },
+      "classes": [
+        "light",
+        "recon",
+        "missile"
+      ]
+    },
+    {
+      "id": "fpv_drone",
+      "name": "FPV Drone",
+      "cost": 35,
+      "maxHp": 30,
+      "armor": 0,
+      "armorType": "light",
+      "radius": 0.32,
+      "speed": 9.0,
+      "sight": 9,
+      "accel": 14.0,
+      "turnRate": 8.0,
+      "air": true,
+      "producedAt": [
+        "workshop"
+      ],
+      "produceTime": 4,
+      "priority": 1.5,
+      "weapon": {
+        "type": "explosive",
+        "damage": 130,
+        "range": 0.6,
+        "cooldown": 1,
+        "splash": 1.0,
+        "suicide": true,
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "sphere",
+        "height": 0.5,
+        "model": {
+          "glb": "colony_fpv_drone"
+        },
+        "fit": 1.6
+      },
+      "classes": [
+        "air",
+        "drone"
+      ]
+    },
+    {
+      "id": "missile_silo",
+      "name": "Missile Silo",
+      "sight": 35,
+      "structure": true,
+      "buildable": true,
+      "cost": 650,
+      "maxHp": 2500,
+      "armor": 6,
+      "radius": 1.4,
+      "buildTime": 40,
+      "priority": 2.5,
+      "weapon": {
+        "type": "explosive",
+        "damage": 420,
+        "range": 34,
+        "cooldown": 20,
+        "projectileSpeed": 11,
+        "splash": 3.2,
+        "turnRate": 12,
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.6,
+        "shot": "ballistic",
+        "model": {
+          "glb": "colony_missile_silo"
+        }
+      },
+      "classes": [
+        "missile",
+        "artillery"
+      ]
+    },
+    {
+      "id": "raider_rocket",
+      "name": "Rocket Technical",
+      "maxHp": 300,
+      "armor": 1,
+      "armorType": "light",
+      "radius": 0.65,
+      "speed": 4.0,
+      "sight": 12,
+      "bounty": 30,
+      "accel": 5.0,
+      "turnRate": 3.0,
+      "weapon": {
+        "type": "explosive",
+        "damage": 22,
+        "range": 11,
+        "cooldown": 7,
+        "projectileSpeed": 14,
+        "splash": 1.2,
+        "burst": 4,
+        "burstGap": 0.15,
+        "spread": 1.4,
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.2,
+        "tint": [
+          0.86,
+          0.46,
+          0.16
+        ],
+        "shot": "rocket",
+        "model": {
+          "glb": "real_jeep_gun",
+          "turret": "raider_rocket_rack"
+        }
+      }
+    },
+    {
+      "id": "raider_drone",
+      "name": "Marauder FPV",
+      "maxHp": 25,
+      "armor": 0,
+      "armorType": "light",
+      "radius": 0.3,
+      "speed": 9.5,
+      "sight": 9,
+      "bounty": 6,
+      "accel": 14.0,
+      "turnRate": 8.0,
+      "air": true,
+      "priority": 1.5,
+      "weapon": {
+        "type": "explosive",
+        "damage": 90,
+        "range": 0.6,
+        "cooldown": 1,
+        "splash": 0.9,
+        "suicide": true,
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "sphere",
+        "height": 0.5,
+        "tint": [
+          0.86,
+          0.46,
+          0.16
+        ],
+        "model": {
+          "glb": "colony_fpv_drone"
+        },
+        "fit": 1.6
+      }
+    },
+    {
+      "id": "t72",
+      "name": "T-72B",
+      "cost": 380,
+      "maxHp": 1300,
+      "armor": 7,
+      "armorType": "heavy",
+      "radius": 0.85,
+      "speed": 3.4,
+      "sight": 10,
+      "accel": 3.5,
+      "turnRate": 1.8,
+      "producedAt": [
+        "tank_shop"
+      ],
+      "produceTime": 30,
+      "weapon": {
+        "type": "piercing",
+        "damage": 90,
+        "range": 8,
+        "cooldown": 2.4,
+        "projectileSpeed": 34,
+        "turnRate": 1.6,
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.3,
+        "model": {
+          "glb": "colony_t72"
+        }
+      },
+      "classes": [
+        "armor",
+        "tank"
+      ]
+    },
+    {
+      "id": "bmp1",
+      "name": "BMP-1",
+      "cost": 200,
+      "maxHp": 600,
+      "armor": 3,
+      "armorType": "heavy",
+      "radius": 0.7,
+      "speed": 4.6,
+      "sight": 10,
+      "accel": 3.5,
+      "turnRate": 2.6,
+      "producedAt": [
+        "tank_shop"
+      ],
+      "produceTime": 16,
+      "transport": 4,
+      "weapon": {
+        "type": "piercing",
+        "damage": 34,
+        "range": 7,
+        "cooldown": 1.4,
+        "projectileSpeed": 30,
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.3,
+        "model": {
+          "glb": "colony_bmp1"
+        }
+      },
+      "classes": [
+        "armor"
+      ]
+    },
+    {
+      "id": "btr80",
+      "name": "BTR-80 Gatling",
+      "cost": 170,
+      "maxHp": 520,
+      "armor": 2,
+      "armorType": "heavy",
+      "radius": 0.72,
+      "speed": 5.6,
+      "sight": 10,
+      "accel": 3.5,
+      "turnRate": 3.0,
+      "producedAt": [
+        "tank_shop"
+      ],
+      "produceTime": 14,
+      "transport": 6,
+      "weapon": {
+        "type": "kinetic",
+        "damage": 6,
+        "range": 7,
+        "cooldown": 0.06,
+        "projectileSpeed": 64,
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.3,
+        "model": {
+          "glb": "colony_btr80"
+        },
+        "spin": true
+      },
+      "classes": [
+        "armor",
+        "light"
+      ]
+    },
+    {
+      "id": "shilka",
+      "name": "ZSU-23-4 Shilka",
+      "cost": 260,
+      "maxHp": 520,
+      "armor": 3,
+      "armorType": "heavy",
+      "radius": 0.75,
+      "speed": 4.0,
+      "sight": 11,
+      "accel": 3.5,
+      "turnRate": 2.2,
+      "producedAt": [
+        "tank_shop"
+      ],
+      "produceTime": 18,
+      "weapon": {
+        "type": "kinetic",
+        "damage": 8,
+        "range": 10,
+        "cooldown": 0.07,
+        "projectileSpeed": 64,
+        "turnRate": 4,
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.3,
+        "model": {
+          "glb": "colony_shilka"
+        }
+      },
+      "classes": [
+        "armor",
+        "aa"
+      ]
+    },
+    {
+      "id": "gvozdika",
+      "name": "2S1 Gvozdika",
+      "cost": 270,
+      "maxHp": 520,
+      "armor": 3,
+      "armorType": "heavy",
+      "radius": 0.78,
+      "speed": 3.6,
+      "sight": 21,
+      "accel": 3.5,
+      "turnRate": 2.2,
+      "producedAt": [
+        "tank_shop"
+      ],
+      "produceTime": 22,
+      "weapon": {
+        "type": "explosive",
+        "damage": 75,
+        "range": 20,
+        "cooldown": 5,
+        "projectileSpeed": 14,
+        "splash": 1.8,
+        "turnRate": 1.5,
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.3,
+        "model": {
+          "glb": "colony_gvozdika"
+        },
+        "shot": "artillery"
+      },
+      "classes": [
+        "armor",
+        "artillery"
+      ]
+    },
+    {
+      "id": "tochka",
+      "name": "9K79 Tochka",
+      "cost": 520,
+      "maxHp": 450,
+      "armor": 2,
+      "armorType": "heavy",
+      "radius": 0.85,
+      "speed": 3.0,
+      "sight": 42,
+      "accel": 3.5,
+      "turnRate": 1.6,
+      "producedAt": [
+        "tank_shop"
+      ],
+      "produceTime": 40,
+      "weapon": {
+        "type": "explosive",
+        "damage": 520,
+        "range": 40,
+        "cooldown": 32,
+        "projectileSpeed": 12,
+        "splash": 3.6,
+        "turnRate": 1.0,
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.3,
+        "model": {
+          "glb": "colony_tochka"
+        },
+        "shot": "ballistic"
+      },
+      "classes": [
+        "artillery",
+        "missile"
+      ]
+    },
+    {
+      "id": "tos1",
+      "name": "TOS-1 Buratino",
+      "cost": 420,
+      "maxHp": 1000,
+      "armor": 6,
+      "armorType": "heavy",
+      "radius": 0.85,
+      "speed": 3.2,
+      "sight": 11,
+      "accel": 3.5,
+      "turnRate": 1.8,
+      "producedAt": [
+        "tank_shop"
+      ],
+      "produceTime": 32,
+      "weapon": {
+        "type": "explosive",
+        "damage": 60,
+        "range": 10,
+        "cooldown": 14,
+        "projectileSpeed": 13,
+        "splash": 2.4,
+        "burst": 8,
+        "burstGap": 0.12,
+        "spread": 2.0,
+        "turnRate": 1.4,
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.3,
+        "model": {
+          "glb": "colony_tos1"
+        },
+        "shot": "rocket"
+      },
+      "classes": [
+        "armor",
+        "artillery"
+      ]
+    },
+    {
+      "id": "howitzer",
+      "name": "D-30 Howitzer",
+      "structure": true,
+      "buildable": true,
+      "cost": 280,
+      "sight": 25,
+      "maxHp": 1400,
+      "armor": 4,
+      "radius": 1.0,
+      "buildTime": 18,
+      "weapon": {
+        "type": "explosive",
+        "damage": 80,
+        "range": 24,
+        "cooldown": 5.5,
+        "projectileSpeed": 14,
+        "splash": 2.0,
+        "turnRate": 1.5,
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "cylinder",
+        "height": 1.0,
+        "shot": "artillery",
+        "model": {
+          "glb": "colony_howitzer"
+        }
+      },
+      "classes": [
+        "artillery",
+        "defense"
+      ]
+    },
+    {
+      "id": "rotary_tower",
+      "name": "Rotary MG Tower",
+      "structure": true,
+      "buildable": true,
+      "cost": 260,
+      "maxHp": 1500,
+      "armor": 5,
+      "radius": 0.9,
+      "buildTime": 14,
+      "weapon": {
+        "type": "kinetic",
+        "damage": 9,
+        "range": 9,
+        "cooldown": 0.07,
+        "projectileSpeed": 64,
+        "turnRate": 4,
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cylinder",
+        "height": 1.6,
+        "spin": true,
+        "model": {
+          "glb": "colony_rotary_tower"
+        }
+      },
+      "classes": [
+        "defense"
+      ]
+    },
+    {
+      "id": "raider_gatling",
+      "name": "Gatling Technical",
+      "maxHp": 300,
+      "armor": 1,
+      "armorType": "light",
+      "radius": 0.65,
+      "speed": 4.0,
+      "sight": 9,
+      "bounty": 25,
+      "accel": 5.0,
+      "turnRate": 3.0,
+      "weapon": {
+        "type": "kinetic",
+        "damage": 5,
+        "range": 7,
+        "cooldown": 0.07,
+        "projectileSpeed": 64,
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.2,
+        "tint": [
+          0.86,
+          0.46,
+          0.16
+        ],
+        "spin": true,
+        "model": {
+          "glb": "real_jeep_gun",
+          "turret": "raider_gatling_mount"
+        }
+      }
+    },
+    {
+      "id": "brdm2",
+      "name": "BRDM-2",
+      "classes": [
+        "armor",
+        "light",
+        "recon"
+      ],
+      "cost": 150,
+      "maxHp": 420,
+      "armor": 3,
+      "armorType": "heavy",
+      "radius": 0.62,
+      "speed": 6.4,
+      "sight": 14,
+      "accel": 7.0,
+      "turnRate": 3.8,
+      "producedAt": [
+        "workshop"
+      ],
+      "produceTime": 10,
+      "research": "recon",
+      "auras": [
+        "spotter_aura"
+      ],
+      "weapon": {
+        "type": "kinetic",
+        "damage": 12,
+        "range": 7,
+        "cooldown": 0.28,
+        "projectileSpeed": 60,
+        "turnRate": 4,
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.0,
+        "model": {
+          "glb": "colony_brdm2"
+        }
+      }
+    },
+    {
+      "id": "orlan",
+      "name": "Orlan-10 UAV",
+      "classes": [
+        "air",
+        "drone",
+        "recon"
+      ],
+      "cost": 90,
+      "maxHp": 110,
+      "armor": 0,
+      "armorType": "light",
+      "radius": 0.5,
+      "speed": 7.5,
+      "sight": 20,
+      "accel": 8.0,
+      "turnRate": 3.0,
+      "air": true,
+      "producedAt": [
+        "workshop"
+      ],
+      "produceTime": 8,
+      "research": "uav",
+      "priority": 1.0,
+      "auras": [
+        "uav_spotter"
+      ],
+      "visual": {
+        "shape": "cube",
+        "height": 0.5,
+        "model": {
+          "glb": "colony_orlan"
+        },
+        "fit": 1.4
+      }
+    },
+    {
+      "id": "sprut",
+      "name": "2S25 Sprut",
+      "classes": [
+        "armor",
+        "tank",
+        "light"
+      ],
+      "cost": 300,
+      "maxHp": 760,
+      "armor": 4,
+      "armorType": "heavy",
+      "radius": 0.8,
+      "speed": 5.2,
+      "sight": 11,
+      "accel": 5.0,
+      "turnRate": 2.4,
+      "producedAt": [
+        "tank_shop"
+      ],
+      "produceTime": 22,
+      "research": "light_tanks",
+      "weapon": {
+        "type": "piercing",
+        "damage": 95,
+        "range": 9,
+        "cooldown": 2.6,
+        "projectileSpeed": 36,
+        "turnRate": 2.0,
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.3,
+        "model": {
+          "glb": "colony_sprut"
+        }
+      }
+    },
+    {
+      "id": "t90",
+      "name": "T-90M",
+      "classes": [
+        "armor",
+        "tank"
+      ],
+      "cost": 480,
+      "maxHp": 1650,
+      "armor": 9,
+      "armorType": "heavy",
+      "radius": 0.88,
+      "speed": 3.6,
+      "sight": 12,
+      "accel": 3.5,
+      "turnRate": 1.9,
+      "producedAt": [
+        "tank_shop"
+      ],
+      "produceTime": 36,
+      "research": "t90",
+      "weapon": {
+        "type": "piercing",
+        "damage": 115,
+        "range": 9.5,
+        "cooldown": 2.2,
+        "projectileSpeed": 38,
+        "turnRate": 1.8,
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.3,
+        "model": {
+          "glb": "colony_t90"
+        }
+      }
+    },
+    {
+      "id": "brem",
+      "name": "BREM-1 Recovery",
+      "classes": [
+        "armor",
+        "support"
+      ],
+      "cost": 220,
+      "maxHp": 1100,
+      "armor": 6,
+      "armorType": "heavy",
+      "radius": 0.85,
+      "speed": 3.8,
+      "sight": 9,
+      "accel": 3.5,
+      "turnRate": 2.0,
+      "producedAt": [
+        "tank_shop"
+      ],
+      "produceTime": 20,
+      "research": "recovery",
+      "repair": 28,
+      "repairRange": 5,
+      "visual": {
+        "shape": "cube",
+        "height": 1.3,
+        "model": {
+          "glb": "colony_brem"
+        }
+      }
+    },
+    {
+      "id": "msta",
+      "name": "2S19 Msta-S",
+      "classes": [
+        "armor",
+        "artillery"
+      ],
+      "cost": 440,
+      "maxHp": 800,
+      "armor": 4,
+      "armorType": "heavy",
+      "radius": 0.9,
+      "speed": 3.2,
+      "sight": 28,
+      "accel": 3.0,
+      "turnRate": 1.7,
+      "producedAt": [
+        "tank_shop"
+      ],
+      "produceTime": 32,
+      "research": "heavy_howitzer",
+      "weapon": {
+        "type": "explosive",
+        "damage": 150,
+        "range": 27,
+        "cooldown": 7,
+        "projectileSpeed": 15,
+        "splash": 2.2,
+        "turnRate": 1.2,
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.3,
+        "model": {
+          "glb": "colony_msta"
+        },
+        "shot": "artillery"
+      }
+    },
+    {
+      "id": "tunguska",
+      "name": "2K22 Tunguska",
+      "classes": [
+        "armor",
+        "aa"
+      ],
+      "cost": 360,
+      "maxHp": 700,
+      "armor": 4,
+      "armorType": "heavy",
+      "radius": 0.8,
+      "speed": 4.0,
+      "sight": 14,
+      "accel": 3.5,
+      "turnRate": 2.2,
+      "producedAt": [
+        "tank_shop"
+      ],
+      "produceTime": 24,
+      "research": "tunguska",
+      "requires": "radar_station",
+      "weapon": {
+        "type": "kinetic",
+        "damage": 16,
+        "range": 12,
+        "cooldown": 0.07,
+        "projectileSpeed": 68,
+        "turnRate": 4.5,
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.3,
+        "model": {
+          "glb": "colony_tunguska"
+        },
+        "spin": true
+      }
+    },
+    {
+      "id": "buk",
+      "name": "9K37 Buk",
+      "classes": [
+        "armor",
+        "aa",
+        "missile"
+      ],
+      "cost": 420,
+      "maxHp": 600,
+      "armor": 3,
+      "armorType": "heavy",
+      "radius": 0.85,
+      "speed": 3.6,
+      "sight": 24,
+      "accel": 3.5,
+      "turnRate": 1.9,
+      "producedAt": [
+        "tank_shop"
+      ],
+      "produceTime": 30,
+      "research": "sam",
+      "requires": "radar_station",
+      "weapon": {
+        "type": "explosive",
+        "damage": 170,
+        "range": 22,
+        "cooldown": 5,
+        "projectileSpeed": 18,
+        "splash": 0.8,
+        "guided": 4.0,
+        "burst": 2,
+        "burstGap": 0.5,
+        "turnRate": 2.0,
+        "targets": "air"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.3,
+        "model": {
+          "glb": "colony_buk"
+        },
+        "shot": "missile"
+      }
+    },
+    {
+      "id": "mi8",
+      "name": "Mi-8 Transport",
+      "classes": [
+        "air",
+        "support"
+      ],
+      "cost": 260,
+      "maxHp": 800,
+      "armor": 3,
+      "armorType": "heavy",
+      "radius": 1.2,
+      "speed": 6.0,
+      "sight": 10,
+      "accel": 5.0,
+      "turnRate": 2.4,
+      "air": true,
+      "transport": 8,
+      "producedAt": [
+        "helipad"
+      ],
+      "produceTime": 22,
+      "research": "helicopters",
+      "weapon": {
+        "type": "kinetic",
+        "damage": 10,
+        "range": 6,
+        "cooldown": 0.3,
+        "projectileSpeed": 60,
+        "targets": "both"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.4,
+        "model": {
+          "glb": "colony_mi8"
+        }
+      }
+    },
+    {
+      "id": "mi24",
+      "name": "Mi-24 Hind",
+      "classes": [
+        "air",
+        "attack"
+      ],
+      "cost": 420,
+      "maxHp": 820,
+      "armor": 4,
+      "armorType": "heavy",
+      "radius": 1.1,
+      "speed": 6.4,
+      "sight": 12,
+      "accel": 5.0,
+      "turnRate": 2.6,
+      "air": true,
+      "producedAt": [
+        "helipad"
+      ],
+      "produceTime": 30,
+      "research": "attack_helicopters",
+      "weapon": {
+        "type": "explosive",
+        "damage": 28,
+        "range": 10,
+        "cooldown": 7,
+        "projectileSpeed": 26,
+        "splash": 1.2,
+        "burst": 8,
+        "burstGap": 0.12,
+        "turnRate": 3.0,
+        "targets": "ground"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.4,
+        "model": {
+          "glb": "colony_mi24"
+        },
+        "shot": "rocket"
+      }
+    },
+    {
+      "id": "helipad",
+      "name": "Helipad",
+      "classes": [
+        "support"
+      ],
+      "structure": true,
+      "buildable": true,
+      "cost": 350,
+      "maxHp": 2400,
+      "armor": 4,
+      "radius": 1.7,
+      "buildTime": 18,
+      "research": "helicopters",
+      "visual": {
+        "shape": "cube",
+        "height": 1.6,
+        "model": {
+          "glb": "colony_helipad"
+        }
+      }
+    },
+    {
+      "id": "radar_station",
+      "name": "Radar Station",
+      "classes": [
+        "support",
+        "aa"
+      ],
+      "structure": true,
+      "buildable": true,
+      "cost": 200,
+      "maxHp": 1400,
+      "armor": 3,
+      "radius": 0.9,
+      "buildTime": 12,
+      "research": "radar",
+      "auras": [
+        "radar_net_aura"
+      ],
+      "visual": {
+        "shape": "cube",
+        "height": 2.0,
+        "model": {
+          "glb": "colony_radar_station"
+        },
+        "spin": true
+      }
+    },
+    {
+      "id": "sam_site",
+      "name": "S-125 SAM Site",
+      "classes": [
+        "aa",
+        "missile",
+        "defense"
+      ],
+      "structure": true,
+      "buildable": true,
+      "cost": 320,
+      "sight": 21,
+      "maxHp": 1300,
+      "armor": 4,
+      "radius": 1.1,
+      "buildTime": 16,
+      "research": "sam_site",
+      "requires": "radar_station",
+      "weapon": {
+        "type": "explosive",
+        "damage": 150,
+        "range": 20,
+        "cooldown": 4,
+        "projectileSpeed": 18,
+        "splash": 0.8,
+        "guided": 4.0,
+        "turnRate": 2.0,
+        "targets": "air"
+      },
+      "visual": {
+        "shape": "cube",
+        "height": 1.4,
+        "model": {
+          "glb": "colony_sam_site"
+        },
+        "shot": "missile"
+      }
+    }
+  ],
+  "design": {
+    "bodies": [
+      {
+        "id": "light",
+        "name": "Light",
+        "cost": 50,
+        "maxHp": 300,
+        "armor": 1,
+        "radius": 0.62,
+        "speed": 1.12,
+        "factory": [
+          "workshop",
+          "tank_shop"
+        ],
+        "classes": [
+          "light"
+        ]
+      },
+      {
+        "id": "medium",
+        "name": "Medium",
+        "cost": 110,
+        "maxHp": 620,
+        "armor": 3,
+        "radius": 0.76,
+        "speed": 1.0,
+        "factory": [
+          "tank_shop"
+        ],
+        "research": "composite_armor",
+        "classes": [
+          "armor"
+        ]
+      },
+      {
+        "id": "heavy",
+        "name": "Heavy",
+        "cost": 220,
+        "maxHp": 1100,
+        "armor": 6,
+        "radius": 0.88,
+        "speed": 0.84,
+        "factory": [
+          "tank_shop"
+        ],
+        "research": "reactive_armor",
+        "classes": [
+          "armor",
+          "tank"
+        ]
+      }
+    ],
+    "propulsion": [
+      {
+        "id": "wheels",
+        "name": "Wheeled",
+        "speed": 6.0,
+        "accel": 7.0,
+        "turnRate": 3.6,
+        "hpMul": 0.9,
+        "costMul": 1.0
+      },
+      {
+        "id": "halftrack",
+        "name": "Half-track",
+        "speed": 5.0,
+        "accel": 5.5,
+        "turnRate": 3.0,
+        "hpMul": 1.05,
+        "costMul": 1.15,
+        "research": "engine_tuning"
+      },
+      {
+        "id": "tracks",
+        "name": "Tracked",
+        "speed": 4.1,
+        "accel": 4.0,
+        "turnRate": 2.2,
+        "hpMul": 1.25,
+        "costMul": 1.3,
+        "research": "t26_restoration"
+      }
+    ],
+    "weapons": [
+      {
+        "id": "mg",
+        "name": "MG",
+        "cost": 25,
+        "turret": "colony_uaz",
+        "weapon": {
+          "type": "kinetic",
+          "damage": 9,
+          "range": 6,
+          "cooldown": 0.3,
+          "projectileSpeed": 60,
+          "turnRate": 4,
+          "targets": "both"
+        }
+      },
+      {
+        "id": "hmg",
+        "name": "HMG",
+        "cost": 45,
+        "turret": "colony_brdm2",
+        "research": "hmg_rounds",
+        "weapon": {
+          "type": "kinetic",
+          "damage": 14,
+          "range": 7,
+          "cooldown": 0.32,
+          "projectileSpeed": 60,
+          "turnRate": 4,
+          "targets": "both"
+        }
+      },
+      {
+        "id": "rotary",
+        "name": "Rotary MG",
+        "cost": 80,
+        "turret": "colony_btr80",
+        "research": "rotary_guns",
+        "spin": true,
+        "weapon": {
+          "type": "kinetic",
+          "damage": 8,
+          "range": 7,
+          "cooldown": 0.1,
+          "projectileSpeed": 64,
+          "turnRate": 4.5,
+          "targets": "both"
+        }
+      },
+      {
+        "id": "autocannon",
+        "name": "Autocannon",
+        "cost": 70,
+        "turret": "colony_mtlb",
+        "research": "belt_feed",
+        "weapon": {
+          "type": "piercing",
+          "damage": 14,
+          "range": 7,
+          "cooldown": 0.36,
+          "projectileSpeed": 52,
+          "turnRate": 3.5,
+          "targets": "both"
+        }
+      },
+      {
+        "id": "cannon",
+        "name": "Cannon",
+        "cost": 110,
+        "turret": "colony_sprut",
+        "research": "tank_guns",
+        "classes": [
+          "tank"
+        ],
+        "weapon": {
+          "type": "piercing",
+          "damage": 70,
+          "range": 8,
+          "cooldown": 2.5,
+          "projectileSpeed": 34,
+          "turnRate": 2.0,
+          "targets": "ground"
+        }
+      },
+      {
+        "id": "heavy_cannon",
+        "name": "Heavy Cannon",
+        "cost": 180,
+        "turret": "colony_t72",
+        "research": "mbt",
+        "classes": [
+          "tank"
+        ],
+        "weapon": {
+          "type": "piercing",
+          "damage": 100,
+          "range": 8.5,
+          "cooldown": 2.6,
+          "projectileSpeed": 36,
+          "turnRate": 1.6,
+          "targets": "ground"
+        }
+      },
+      {
+        "id": "atgm",
+        "name": "ATGM",
+        "cost": 110,
+        "turret": "colony_atgm",
+        "research": "atgm",
+        "shot": "missile",
+        "classes": [
+          "missile"
+        ],
+        "weapon": {
+          "type": "piercing",
+          "damage": 95,
+          "range": 10,
+          "cooldown": 4.5,
+          "projectileSpeed": 13,
+          "guided": 3.5,
+          "targets": "ground"
+        }
+      },
+      {
+        "id": "rockets",
+        "name": "MRL",
+        "cost": 230,
+        "turret": "colony_grad",
+        "research": "rocketry",
+        "shot": "rocket",
+        "classes": [
+          "artillery",
+          "missile"
+        ],
+        "sight": 19,
+        "weapon": {
+          "type": "explosive",
+          "damage": 22,
+          "range": 18,
+          "cooldown": 10,
+          "projectileSpeed": 16,
+          "splash": 1.4,
+          "burst": 8,
+          "burstGap": 0.15,
+          "spread": 1.8,
+          "turnRate": 1.5,
+          "targets": "ground"
+        }
+      },
+      {
+        "id": "howitzer",
+        "name": "Howitzer",
+        "cost": 180,
+        "turret": "colony_gvozdika",
+        "research": "heavy_artillery",
+        "shot": "artillery",
+        "classes": [
+          "artillery"
+        ],
+        "sight": 21,
+        "weapon": {
+          "type": "explosive",
+          "damage": 75,
+          "range": 20,
+          "cooldown": 5,
+          "projectileSpeed": 14,
+          "splash": 1.8,
+          "turnRate": 1.5,
+          "targets": "ground"
+        }
+      },
+      {
+        "id": "aa",
+        "name": "AA Guns",
+        "cost": 130,
+        "turret": "colony_shilka",
+        "research": "air_defense",
+        "spin": true,
+        "classes": [
+          "aa"
+        ],
+        "weapon": {
+          "type": "kinetic",
+          "damage": 6,
+          "range": 9,
+          "cooldown": 0.08,
+          "projectileSpeed": 64,
+          "turnRate": 4,
+          "targets": "both"
+        }
+      },
+      {
+        "id": "sam",
+        "name": "SAM",
+        "cost": 220,
+        "turret": "colony_buk",
+        "research": "sam",
+        "shot": "missile",
+        "classes": [
+          "aa",
+          "missile"
+        ],
+        "sight": 22,
+        "weapon": {
+          "type": "explosive",
+          "damage": 150,
+          "range": 20,
+          "cooldown": 5,
+          "projectileSpeed": 18,
+          "splash": 0.8,
+          "guided": 4.0,
+          "turnRate": 2.0,
+          "targets": "air"
+        }
+      },
+      {
+        "id": "repair",
+        "name": "Repair Kit",
+        "cost": 60,
+        "turret": "colony_tank_repair",
+        "research": "field_repair",
+        "classes": [
+          "support"
+        ],
+        "repair": 18,
+        "repairRange": 4
+      }
+    ]
+  }
+}

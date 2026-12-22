@@ -1,0 +1,74 @@
+{
+  "maps": [
+    {
+      "id": "void_siege",
+      "name": "Void Siege",
+      "players": "1-8",
+      "description": "Four long parallel lanes, fortified bases with factories, generators and labs. The main map."
+    },
+    {
+      "id": "lead_reservoir",
+      "name": "Lead Reservoir",
+      "players": "2-8",
+      "description": "Skirmish for up to 8 players. Islands of a flooded Soviet reservoir in late autumn with the first snow; dams link the home islands, guarded islets and a ruined settlement in the middle."
+    },
+    {
+      "id": "dead_kombinat",
+      "name": "Dead Kombinat",
+      "players": "2-6",
+      "description": "Skirmish for up to 6 players. Winter: a frozen river splits a dead industrial town; three bridges, the fenced plant on the north bank and a ruined panel district on the south bank hold the richest points."
+    },
+    {
+      "id": "frozen_oblast",
+      "name": "Frozen Oblast",
+      "players": "2-16",
+      "description": "Huge skirmish map for up to 16 players. Winter: two frozen rivers cross the region and meet in a lake around a ruined island city; villages, depots and bridges between the bases."
+    },
+    {
+      "id": "random",
+      "name": "Random Map",
+      "players": "2-8",
+      "description": "A new skirmish map from a random seed: islands, lakes or a river, winter or late autumn, 8 bases, guarded points and a ruined centre. Everyone generates the same map from the seed."
+    },
+    {
+      "id": "voronezh_shilovo",
+      "name": "Voronezh: Shilovo",
+      "players": "1-8",
+      "description": "Winter. The panel blocks of Shilovo on the southern edge of Voronezh; the Void portal opened on the ruins of the unfinished nuclear heating plant. Map data © OpenStreetMap contributors (ODbL)."
+    },
+    {
+      "id": "siege_test",
+      "name": "Proving Grounds",
+      "players": "1-4",
+      "description": "A small compact map for quick matches and testing."
+    },
+    {
+      "id": "void_arena",
+      "name": "Void Arena",
+      "players": "1-6",
+      "description": "A closed arena with four gates. Build walls, towers and factories around the core."
+    }
+  ],
+  "modes": [
+    {
+      "id": "defense",
+      "name": "Defense",
+      "description": "Hold the core through every wave, then destroy the Void portal."
+    },
+    {
+      "id": "endless",
+      "name": "Endless",
+      "description": "Waves never stop and grow stronger every cycle. Survive as long as you can."
+    },
+    {
+      "id": "arena",
+      "name": "Arena",
+      "description": "Waves break through four gates. Build walls, turrets, generators and factories that produce units automatically."
+    },
+    {
+      "id": "skirmish",
+      "name": "Skirmish",
+      "description": "Players (and AI) build bases, research and fight each other. The last team standing wins. Leave every player on the same lobby team for free-for-all."
+    }
+  ]
+}
