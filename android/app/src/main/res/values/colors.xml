@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the "Void" palette of the game interface (src/client/ui/Theme.cpp) -->
+    <color name="vw_background">#0B0E16</color>
+    <color name="vw_panel">#141A26</color>
+    <color name="vw_accent">#3DB8FF</color>
+    <color name="vw_void">#FF408C</color>
+</resources>

@@ -390,7 +390,7 @@ void App::drawResearchTree() {
 
     ImGui::SetNextWindowPos({display.x * 0.5f, display.y * 0.45f}, ImGuiCond_Appearing, {0.5f, 0.5f});
     ImGui::SetNextWindowSize({std::min(canvas.x + 40.0f * s, display.x - 40.0f * s), std::min(canvas.y + 110.0f * s, display.y * 0.86f)}, ImGuiCond_Appearing);
-    ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4{0.05f, 0.06f, 0.09f, 0.98f});
+    ImGui::PushStyleColor(ImGuiCol_WindowBg, ImGui::GetStyleColorVec4(ImGuiCol_PopupBg));
     const bool open = ImGui::Begin(tr(ICON_FA_FLASK "  Research###research"), &researchOpen_, ImGuiWindowFlags_NoSavedSettings);
     ImGui::PopStyleColor();
     if (!open) {

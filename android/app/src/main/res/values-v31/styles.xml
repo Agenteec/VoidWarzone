@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+: the system splash screen uses the game colours and emblem instead of a white screen -->
+    <style name="AppTheme" parent="android:Theme.NoTitleBar.Fullscreen">
+        <item name="android:windowBackground">@color/vw_background</item>
+        <item name="android:colorAccent">@color/vw_accent</item>
+        <item name="android:statusBarColor">@color/vw_background</item>
+        <item name="android:navigationBarColor">@color/vw_background</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowSplashScreenBackground">@color/vw_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/vw_background</item>
+    </style>
+</resources>
